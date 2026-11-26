@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Giuseppe Lo Iacono | Libri e riflessioni</title>
-  <meta name="description" content="Sito ufficiale di Giuseppe Lo Iacono. Libri e riflessioni su coscienza, libertà, desiderio, tecnologia e trasformazione.">
+  <meta name="description" content="Sito ufficiale di Giuseppe Lo Iacono. Libri e riflessioni su coscienza, libertà, desiderio, tecnologia e società. Scopri la nuova opera Vigliaccheria, un dono italiano.">
   <meta name="author" content="Giuseppe Lo Iacono">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#efe7db">
@@ -66,14 +66,31 @@
         "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/#webpage",
         "url": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/",
         "name": "Giuseppe Lo Iacono | Libri e riflessioni",
-        "description": "Sito ufficiale di Giuseppe Lo Iacono. Libri e riflessioni su coscienza, libertà, desiderio, tecnologia e trasformazione.",
+        "description": "Sito ufficiale di Giuseppe Lo Iacono. Libri e riflessioni su coscienza, libertà, desiderio, tecnologia e società. Scopri Vigliaccheria, un dono italiano.",
         "inLanguage": "it-IT",
         "isPartOf": {
           "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/#website"
         },
         "about": {
           "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/#author"
+        },
+        "mentions": {
+          "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/vigliaccheria.html#book"
         }
+      },
+      {
+        "@type": "Book",
+        "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/vigliaccheria.html#book",
+        "name": "Vigliaccheria, un dono italiano",
+        "author": {
+          "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/#author"
+        },
+        "url": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/vigliaccheria.html",
+        "image": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/vigliaccheria.jpg",
+        "description": "Un saggio sulla vigliaccheria come scelta di convenienza, silenzio e complicità nella società italiana.",
+        "inLanguage": "it",
+        "datePublished": "2026-11",
+        "genre": "Saggistica"
       }
     ]
   }
@@ -226,6 +243,125 @@
     }
 
     p{color:var(--muted)}
+
+    /* NUOVA PUBBLICAZIONE */
+
+    .new-book-showcase{
+      width:100vw;
+      margin-left:calc(50% - 50vw);
+      padding:95px 30px;
+      background:#111110;
+      color:#e9e2d5;
+      border-top:1px solid rgba(194,170,124,.22);
+      border-bottom:1px solid rgba(194,170,124,.22);
+    }
+
+    .new-book-inner{
+      width:min(1100px,100%);
+      margin:auto;
+      display:grid;
+      grid-template-columns:minmax(0,350px) minmax(0,1fr);
+      align-items:center;
+      gap:clamp(45px,7vw,100px);
+    }
+
+    .new-book-cover{
+      display:block;
+      width:100%;
+      max-width:350px;
+      margin:auto;
+    }
+
+    .new-book-cover img{
+      width:100%;
+      height:auto;
+      display:block;
+      box-shadow:0 20px 45px rgba(0,0,0,.38);
+      transition:transform .35s ease;
+    }
+
+    .new-book-cover:hover img{
+      transform:translateY(-5px);
+    }
+
+    .new-book-label{
+      display:block;
+      color:#c2aa7c;
+      font-size:.78rem;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      font-weight:600;
+      margin-bottom:22px;
+    }
+
+    .new-book-copy h2{
+      color:#e9e2d5;
+      font-size:clamp(3rem,5.5vw,5rem);
+      font-weight:500;
+      line-height:1.02;
+      letter-spacing:-1px;
+      margin:0 0 24px;
+    }
+
+    .new-book-author{
+      font-family:"Cormorant Garamond",Georgia,serif;
+      color:#c2aa7c!important;
+      font-size:1.5rem;
+      letter-spacing:1.5px;
+      margin-bottom:28px;
+    }
+
+    .new-book-rule{
+      width:65px;
+      height:1px;
+      background:#c2aa7c;
+      margin-bottom:28px;
+    }
+
+    .new-book-intro{
+      font-family:"Cormorant Garamond",Georgia,serif;
+      font-size:clamp(1.6rem,2.5vw,2.15rem);
+      line-height:1.4;
+      color:#e9e2d5;
+      margin-bottom:22px;
+    }
+
+    .new-book-description{
+      max-width:590px;
+      font-size:1.08rem;
+      line-height:1.85;
+      color:#c7c1b7;
+      margin-bottom:26px;
+    }
+
+    .new-book-edition{
+      font-size:.88rem;
+      color:#aaa69d;
+      margin-bottom:28px;
+    }
+
+    .new-book-link{
+      display:inline-block;
+      font-family:"Cormorant Garamond",Georgia,serif;
+      font-size:1.4rem;
+      font-weight:600;
+      color:#c2aa7c;
+      padding-bottom:7px;
+      border-bottom:1px solid #c2aa7c;
+      transition:color .25s ease;
+    }
+
+    .new-book-link:hover{
+      color:#fff4db;
+    }
+
+    .new-book-link:focus-visible,
+    .new-book-cover:focus-visible{
+      outline:2px solid #c2aa7c;
+      outline-offset:7px;
+    }
+
+    /* CHIUSURA */
 
     .final-banner{
       width:100vw;
@@ -532,6 +668,11 @@
       .logo img{width:270px;margin:0 auto}
       .nav-links{justify-content:center;gap:14px 18px;padding-top:0}
       .hero{min-height:58vh}
+
+      .new-book-inner{
+        grid-template-columns:minmax(0,280px) minmax(0,1fr);
+        gap:40px;
+      }
     }
 
     @media(max-width:700px){
@@ -540,6 +681,37 @@
       .archive-showcase-link,.echo-showcase-link{border-radius:16px}
       .books-banner{min-height:380px;padding:70px 20px}
       .books-content h2{font-size:clamp(2.2rem,10vw,3.2rem)}
+
+      .new-book-showcase{
+        padding:65px 24px;
+      }
+
+      .new-book-inner{
+        grid-template-columns:1fr;
+        gap:42px;
+      }
+
+      .new-book-cover{
+        max-width:270px;
+        width:85%;
+      }
+
+      .new-book-copy{
+        text-align:center;
+      }
+
+      .new-book-copy h2{
+        font-size:clamp(2.8rem,10vw,4rem);
+      }
+
+      .new-book-rule{
+        margin:0 auto 28px;
+      }
+
+      .new-book-description{
+        margin-left:auto;
+        margin-right:auto;
+      }
     }
 
     @media(max-width:600px){
@@ -555,6 +727,16 @@
       .footer-social a{width:44px;height:44px}
       .reflection-banner{min-height:390px;padding:70px 20px}
       .reflection-content h2{font-size:clamp(2.2rem,10vw,3.2rem)}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .new-book-cover img,.new-book-link{
+        transition:none;
+      }
+
+      .new-book-cover:hover img{
+        transform:none;
+      }
     }
   </style>
 </head>
@@ -596,6 +778,65 @@
 
 <main>
 
+  <!-- VIGLIACCHERIA, UN DONO ITALIANO -->
+
+  <section class="new-book-showcase" aria-labelledby="new-book-title">
+
+    <div class="new-book-inner">
+
+      <a href="vigliaccheria.html" class="new-book-cover">
+        <img
+          src="vigliaccheria.jpg"
+          alt="Copertina di Vigliaccheria, un dono italiano di Giuseppe Lo Iacono"
+          loading="lazy">
+      </a>
+
+      <div class="new-book-copy">
+
+        <span class="new-book-label">
+          Ultima pubblicazione
+        </span>
+
+        <h2 id="new-book-title">
+          Vigliaccheria,<br>
+          un dono italiano
+        </h2>
+
+        <p class="new-book-author">
+          Giuseppe Lo Iacono
+        </p>
+
+        <div class="new-book-rule"></div>
+
+        <p class="new-book-intro">
+          La vigliaccheria non è paura.
+          È la scelta di tacere quando parlare
+          potrebbe costare qualcosa.
+        </p>
+
+        <p class="new-book-description">
+          Un saggio sulle contraddizioni della società italiana,
+          sul rapporto tra cittadini e istituzioni, sulla cultura
+          della convenienza e sulla responsabilità di chi sceglie
+          di voltarsi dall'altra parte.
+        </p>
+
+        <p class="new-book-edition">
+          Novembre 2026 · Edizione italiana · Cartaceo e Kindle
+        </p>
+
+        <a class="new-book-link" href="vigliaccheria.html">
+          Scopri il libro <span aria-hidden="true">→</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RIFLESSIONI -->
+
   <section class="reflection-banner">
     <div class="reflection-content">
       <span>Riflessioni</span>
@@ -608,6 +849,8 @@
     </div>
   </section>
 
+  <!-- ARCHIVIO DELLE OSSERVAZIONI -->
+
   <section class="archive-showcase">
     <div class="archive-showcase-inner">
       <a href="archivio-osservazioni.html" class="archive-showcase-link">
@@ -617,6 +860,8 @@
     </div>
   </section>
 
+  <!-- ECHO -->
+
   <section class="echo-showcase">
     <div class="echo-showcase-inner">
       <a href="echo.html" class="echo-showcase-link" aria-label="Scopri Il Cuore di ECHO">
@@ -625,6 +870,8 @@
       </a>
     </div>
   </section>
+
+  <!-- LIBRI -->
 
   <section class="books-banner">
     <div class="books-content">
@@ -637,6 +884,8 @@
       <a class="btn" href="libri.html">Scopri tutti i libri</a>
     </div>
   </section>
+
+  <!-- CONTATTI E SOCIAL -->
 
   <section class="final-banner" id="footer">
     <div class="final-banner-content">
@@ -700,4 +949,5 @@
 
 </body>
 </html>
+
 
