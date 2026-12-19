@@ -18,7 +18,7 @@ jobs:
           from pathlib import Path
           from datetime import date
           from urllib.parse import quote
-          BASE='https://giuseppeloiacono.github.io/giuseppeloiacono-sito/'; trim_title=lambda t: ((lambda c: c+' | Giuseppe Lo Iacono' if len(c)<=43 else c)(t.split('|')[0].strip()) if len(t)>65 and len(t.split('|')[0].strip())<=65 else t[:62].rsplit(' ',1)[0].rstrip(' ,;:') if len(t)>65 else t)
+          BASE='https://giuseppeloiacono.github.io/giuseppeloiacono-sito/'; broken=lambda s: [h for h in re.findall(r'href=["\'](?:\./)?([^"\'#]+\.html)',s) if not h.startswith('http') and not Path(h).exists()]; trim_title=lambda t: ((lambda c: c+' | Giuseppe Lo Iacono' if len(c)<=43 else c)(t.split('|')[0].strip()) if len(t)>65 and len(t.split('|')[0].strip())<=65 else t[:62].rsplit(' ',1)[0].rstrip(' ,;:') if len(t)>65 else t)
           TODAY=date.today().isoformat()
           SKIP={'vigliaccheria.html'}
           NOINDEX={'grazie.html','iscrizione-confermata.html'}
@@ -82,7 +82,7 @@ jobs:
           for path in files:
               fn=path.name
               s=path.read_text(encoding='utf-8',errors='ignore')
-              orig=s; s=s.replace('autori.html','chi-sono.html')
+              orig=s; s=s.replace('autori.html','chi-sono.html').replace('contatti.html','community.html')
               if '</head>' not in s.lower():
                   print('SKIP no head',fn); continue
               lang='en' if fn in EN else 'it'; globals().__setitem__('LANG',lang)
@@ -213,10 +213,10 @@ jobs:
               # link interni forti + breadcrumb visibile, senza toccare il layout esistente
               if fn not in NOINDEX and 'seo-internal-links' not in s:
                   if lang=='en':
-                      links=[('index.html','Home'),('library.html','English Library'),('the-theory-of-desire.html','The Theory of Desire'),('libri.html','Libri in italiano'),('blog.html','Blog'),('chi-sono.html','About the author'),('contatti.html','Contact')]
+                      links=[('index.html','Home'),('library.html','English Library'),('the-theory-of-desire.html','The Theory of Desire'),('libri.html','Libri in italiano'),('blog.html','Blog'),('chi-sono.html','About the author'),('community.html','Contact')]
                       heading='Continue exploring'
                   else:
-                      links=[('index.html','Home'),('libri.html','Libri di Giuseppe Lo Iacono'),('blog.html','Blog'),('chi-sono.html','Chi è Giuseppe Lo Iacono'),('teoria-del-desiderio.html','La teoria del desiderio'),('library.html','Library in English'),('the-theory-of-desire.html','The Theory of Desire'),('contatti.html','Contatti')]
+                      links=[('index.html','Home'),('libri.html','Libri di Giuseppe Lo Iacono'),('blog.html','Blog'),('chi-sono.html','Chi è Giuseppe Lo Iacono'),('teoria-del-desiderio.html','La teoria del desiderio'),('library.html','Library in English'),('the-theory-of-desire.html','The Theory of Desire'),('community.html','Contatti')]
                       heading='Continua a esplorare'
                   anchors=' '.join('<a href="'+h+'" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">'+esc(l)+'</a>' for h,l in links if h!=fn)
                   par=parent_of(fn)
@@ -268,7 +268,7 @@ jobs:
               fn=path.name; s=path.read_text(encoding='utf-8',errors='ignore')
               if '</head>' not in s.lower(): continue
               url=BASE if fn=='index.html' else BASE+fn
-              assert s.count('rel="canonical"')==1 and ('href="'+url+'"') in s, ('canonical',fn); assert 'autori.html' not in s, ('autori 404',fn); assert len(clean(re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S).group(1)))<=70, ('titolo lungo',fn)
+              assert s.count('rel="canonical"')==1 and ('href="'+url+'"') in s, ('canonical',fn); assert 'autori.html' not in s and 'contatti.html' not in s, ('404 noti',fn); assert not broken(s), ('link rotti',fn,broken(s)); assert len(clean(re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S).group(1)))<=70, ('titolo lungo',fn)
               assert 'property="og:title"' in s and 'property="og:image"' in s, ('og',fn)
               assert re.search(r'<title[^>]*>.+</title>',s,re.I|re.S), ('title',fn)
               for b in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.I|re.S):
