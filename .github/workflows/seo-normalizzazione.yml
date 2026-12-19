@@ -18,12 +18,12 @@ jobs:
           from pathlib import Path
           from datetime import date
           from urllib.parse import quote
-          BASE='https://giuseppeloiacono.github.io/giuseppeloiacono-sito/'
+          BASE='https://giuseppeloiacono.github.io/giuseppeloiacono-sito/'; trim_title=lambda t: ((lambda c: c+' | Giuseppe Lo Iacono' if len(c)<=43 else c)(t.split('|')[0].strip()) if len(t)>65 and len(t.split('|')[0].strip())<=65 else t[:62].rsplit(' ',1)[0].rstrip(' ,;:') if len(t)>65 else t)
           TODAY=date.today().isoformat()
           SKIP={'vigliaccheria.html'}
           NOINDEX={'grazie.html','iscrizione-confermata.html'}
           EN={'library.html','observer-collection.html','the-invisible-map.html','the-theory-of-desire.html'}
-          BOOKS={'teoria-del-desiderio.html','the-theory-of-desire.html','liberazione-anima.html','chi-osserva-chi.html','avventura-particelle.html','mappa-invisibile.html','oscurita-virtuale.html','7-osservazioni.html','atlante.html','echo.html'}
+          BOOKS={'teoria-del-desiderio.html','the-theory-of-desire.html','liberazione-anima.html','chi-osserva-chi.html','avventura-particelle.html','mappa-invisibile.html','oscurita-virtuale.html','7-osservazioni.html','echo.html'}
           ARTICLES={'coscienza-osservatore.html','desiderio-coscienza.html','il-desiderio-e-davvero-libero.html','istituzioni-viste-dallinterno.html','la-paura-di-essere-invisibili.html','osservatore-e-coscienza.html','perche-coscienza-non-basta.html','quando-desiderio-diventa-identita.html','realta-virtuale-coscienza.html'}
           COLLECTIONS={'libri.html','blog.html','library.html','diario.html','archivio-osservazioni.html','observer-collection.html','community.html'}
           META={
@@ -37,9 +37,9 @@ jobs:
           'contatti.html':('Contatti | Giuseppe Lo Iacono','Contatta Giuseppe Lo Iacono, autore indipendente: informazioni su libri, presentazioni, collaborazioni e attività culturali.'),
           'diario.html':('Diario di Giuseppe Lo Iacono | Osservazioni e riflessioni','Il diario di Giuseppe Lo Iacono: osservazioni, riflessioni e appunti su società, coscienza, desiderio e vita quotidiana.'),
           'newsletter.html':('Newsletter di Giuseppe Lo Iacono | Libri e riflessioni','Iscriviti alla newsletter di Giuseppe Lo Iacono per ricevere novità su libri, articoli e riflessioni su coscienza, desiderio e società.'),
-          'archivio-osservazioni.html':('Archivio delle osservazioni | Giuseppe Lo Iacono','Archivio delle osservazioni di Giuseppe Lo Iacono: testi e raccolte sull’osservazione della società, della coscienza e della condizione umana.'),
+          'archivio-osservazioni.html':('Archivio delle osservazioni | Giuseppe Lo Iacono','Archivio delle osservazioni di Giuseppe Lo Iacono: testi e raccolte sull’osservazione della società, della coscienza e della condizione umana.'),'echo.html':('Echo | Romanzo distopico di Giuseppe Lo Iacono','Echo di Giuseppe Lo Iacono: romanzo distopico sul controllo sociale e sulla memoria, una storia di identità, sorveglianza e libertà da riscoprire.'),'faq.html':('Domande frequenti | Giuseppe Lo Iacono','Domande frequenti su Giuseppe Lo Iacono, i suoi libri, le edizioni in inglese e come acquistarle o contattare l’autore.'),
           'teoria-dell-osservazione.html':('Teoria dell’osservazione | Giuseppe Lo Iacono','La teoria dell’osservazione di Giuseppe Lo Iacono: osservatore, coscienza e realtà in un percorso di riflessione tra filosofia e vita quotidiana.'),
-          'faq.html':('Domande frequenti | Giuseppe Lo Iacono','Domande frequenti su Giuseppe Lo Iacono, i suoi libri, le edizioni in inglese e come acquistarle o contattare l’autore.'),
+          'atlante.html':('Atlante delle Domande | Giuseppe Lo Iacono','Atlante delle Domande di Giuseppe Lo Iacono: una mappa interattiva per esplorare domande su coscienza, desiderio, identità e condizione umana.'),'echo.html':('Echo | Romanzo distopico di Giuseppe Lo Iacono','Echo di Giuseppe Lo Iacono: romanzo distopico sul controllo sociale e sulla memoria, una storia di identità, sorveglianza e libertà da riscoprire.'),'faq.html':('Domande frequenti | Giuseppe Lo Iacono','Domande frequenti su Giuseppe Lo Iacono, i suoi libri, le edizioni in inglese e come acquistarle o contattare l’autore.'),           'echo.html':('Echo | Romanzo distopico di Giuseppe Lo Iacono','Echo di Giuseppe Lo Iacono: romanzo distopico sul controllo sociale e sulla memoria, una storia di identità, sorveglianza e libertà da riscoprire.'),           'faq.html':('Domande frequenti | Giuseppe Lo Iacono','Domande frequenti su Giuseppe Lo Iacono, i suoi libri, le edizioni in inglese e come acquistarle o contattare l’autore.'),
           }
           SAMEAS=['https://www.facebook.com/giuseppeloiaconoautore','https://www.instagram.com/giuseppe_lo_iacono_autore','https://www.youtube.com/@giuseppeloiacono','https://www.amazon.it/stores/author/B0C1J2K7X9']
           def clean(s):
@@ -61,8 +61,8 @@ jobs:
                   if o.get('@type')=='Person' and 'Lo Iacono' in str(o.get('name','')):
                       cur=o.get('sameAs') or []
                       if isinstance(cur,str): cur=[cur]
-                      o['sameAs']=list(dict.fromkeys(cur+SAMEAS))
-                  for v in o.values(): walk(v)
+                      o['sameAs']=list(dict.fromkeys(cur+SAMEAS)); o.setdefault('jobTitle','Autore indipendente'); o.setdefault('url',BASE+'chi-sono.html'); o.setdefault('image',BASE+'io.jpg')
+                  [o.setdefault(k,v) for k,v in {'author':{'@type':'Person','@id':BASE+'#author','name':'Giuseppe Lo Iacono'},'inLanguage':globals().get('LANG','it'),**globals().get('CUR',{})}.items() if o.get('@type')=='Book']; [walk(v) for v in o.values()]
               elif isinstance(o,list):
                   for v in o: walk(v)
           def parent_of(fn):
@@ -82,14 +82,14 @@ jobs:
           for path in files:
               fn=path.name
               s=path.read_text(encoding='utf-8',errors='ignore')
-              orig=s
+              orig=s; s=s.replace('autori.html','chi-sono.html')
               if '</head>' not in s.lower():
                   print('SKIP no head',fn); continue
-              lang='en' if fn in EN else 'it'
+              lang='en' if fn in EN else 'it'; globals().__setitem__('LANG',lang)
               s=re.sub(r'<html([^>]*)>',lambda m:'<html'+re.sub(r'\s+lang=["\'][^"\']*["\']','',m.group(1))+' lang="'+lang+'">',s,count=1,flags=re.I)
               url=BASE if fn=='index.html' else BASE+fn
               tm=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
-              title=clean(tm.group(1)) if tm else ''
+              title=trim_title(clean(tm.group(1))) if tm else ''
               dm=re.search(r'<meta[^>]+name=["\']description["\'][^>]*>',s,re.I)
               desc=clean(get_attr(dm.group(0),'content')) if dm else ''
               if fn in META:
@@ -123,7 +123,7 @@ jobs:
                   if not cand:
                       cand=[get_attr(t,'src') for t in imgs if 'logo' not in get_attr(t,'src').lower()]
                   image=cand[0] if cand else 'io.jpg'
-              image=absolutize(image)
+              image=absolutize(image); globals().__setitem__('CUR',{'url':url,'name':title.split('|')[0].strip(),'image':image,'description':desc,**({'isbn':re.search(r'97[89](?:[- ]?\d){10}',s).group(0)} if re.search(r'97[89](?:[- ]?\d){10}',s) else {})})
               img_alt=('Cover of ' if lang=='en' else 'Immagine di ')+title.split('|')[0].strip()
               s=re.sub(r'<link[^>]+rel=["\']canonical["\'][^>]*>\s*','',s,flags=re.I)
               s=re.sub(r'<meta[^>]+(?:property|name)=["\'](?:og:[^"\']+|twitter:[^"\']+|robots|author)["\'][^>]*>\s*','',s,flags=re.I)
@@ -176,7 +176,7 @@ jobs:
               extra=[]
               if not has_ld and fn not in NOINDEX:
                   typ='Article' if fn in ARTICLES else 'Book' if fn in BOOKS else 'CollectionPage' if fn in COLLECTIONS else 'ProfilePage' if fn=='chi-sono.html' else 'WebPage'
-                  ent={'@context':'https://schema.org','@type':typ,'@id':url+'#'+('article' if typ=='Article' else 'webpage'),'url':url,'name':title,'headline':title,'description':desc,'inLanguage':lang,'image':image,'author':{'@type':'Person','@id':BASE+'#author','name':'Giuseppe Lo Iacono','url':BASE+'chi-sono.html'},'isPartOf':{'@type':'WebSite','@id':BASE+'#website','name':'Giuseppe Lo Iacono','url':BASE}}
+                  ent={'@context':'https://schema.org','@type':typ,'@id':url+'#'+('article' if typ=='Article' else 'webpage'),'url':url,'name':title,'headline':title,'description':desc,'inLanguage':lang,'image':image,**({'isbn':CUR['isbn']} if typ=='Book' and 'isbn' in globals().get('CUR',{}) else {}),'author':{'@type':'Person','@id':BASE+'#author','name':'Giuseppe Lo Iacono','url':BASE+'chi-sono.html'},'isPartOf':{'@type':'WebSite','@id':BASE+'#website','name':'Giuseppe Lo Iacono','url':BASE}}
                   if typ=='Book':
                       ent.pop('headline',None)
                   extra.append('<script type="application/ld+json">\n'+json.dumps(ent,ensure_ascii=False,indent=2)+'\n</script>')
@@ -268,7 +268,7 @@ jobs:
               fn=path.name; s=path.read_text(encoding='utf-8',errors='ignore')
               if '</head>' not in s.lower(): continue
               url=BASE if fn=='index.html' else BASE+fn
-              assert s.count('rel="canonical"')==1 and ('href="'+url+'"') in s, ('canonical',fn)
+              assert s.count('rel="canonical"')==1 and ('href="'+url+'"') in s, ('canonical',fn); assert 'autori.html' not in s, ('autori 404',fn); assert len(clean(re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S).group(1)))<=70, ('titolo lungo',fn)
               assert 'property="og:title"' in s and 'property="og:image"' in s, ('og',fn)
               assert re.search(r'<title[^>]*>.+</title>',s,re.I|re.S), ('title',fn)
               for b in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.I|re.S):
@@ -283,7 +283,7 @@ jobs:
               assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==h, ('file protetto modificato',name)
           print('Pagine modificate:',len(changed),changed)
           print('URL in sitemap:',len(pages))
-          print('Verifiche SEO superate')
+          assert Path('3058902002e24babb0b02aa9273d63f1.txt').read_text().strip()=='3058902002e24babb0b02aa9273d63f1'; print('IndexNow: file chiave presente e coerente'); print('Verifiche SEO superate')
           PY
       - name: Commit delle correzioni
         run: |
