@@ -1,0 +1,296 @@
+name: Normalizzazione SEO sito
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-normalizzazione.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalizza meta, JSON-LD, link interni e sitemap
+        run: |
+          python3 <<'PY'
+          import re, json, html, hashlib
+          from pathlib import Path
+          from datetime import date
+          from urllib.parse import quote
+          BASE='https://giuseppeloiacono.github.io/giuseppeloiacono-sito/'
+          TODAY=date.today().isoformat()
+          SKIP={'vigliaccheria.html'}
+          NOINDEX={'grazie.html','iscrizione-confermata.html'}
+          EN={'library.html','observer-collection.html','the-invisible-map.html','the-theory-of-desire.html'}
+          BOOKS={'teoria-del-desiderio.html','the-theory-of-desire.html','liberazione-anima.html','chi-osserva-chi.html','avventura-particelle.html','mappa-invisibile.html','oscurita-virtuale.html','7-osservazioni.html','atlante.html','echo.html'}
+          ARTICLES={'coscienza-osservatore.html','desiderio-coscienza.html','il-desiderio-e-davvero-libero.html','istituzioni-viste-dallinterno.html','la-paura-di-essere-invisibili.html','osservatore-e-coscienza.html','perche-coscienza-non-basta.html','quando-desiderio-diventa-identita.html','realta-virtuale-coscienza.html'}
+          COLLECTIONS={'libri.html','blog.html','library.html','diario.html','archivio-osservazioni.html','observer-collection.html','community.html'}
+          META={
+          'index.html':('Giuseppe Lo Iacono | Libri, coscienza e osservazione','Sito ufficiale di Giuseppe Lo Iacono, autore indipendente: libri, romanzi e saggi su coscienza, desiderio, società e condizione umana. Scopri opere e blog.'),
+          'libri.html':('Libri di Giuseppe Lo Iacono | Romanzi e saggi','Tutti i libri di Giuseppe Lo Iacono: romanzi, saggi e raccolte su coscienza, desiderio e società, con trame, copertine e collegamenti per acquistarli.'),
+          'blog.html':('Blog di Giuseppe Lo Iacono | Coscienza e desiderio','Articoli di Giuseppe Lo Iacono su coscienza, desiderio, osservazione, istituzioni e condizione umana: riflessioni e domande per leggere il presente.'),
+          'chi-sono.html':('Chi è Giuseppe Lo Iacono | Autore e osservatore','Chi è Giuseppe Lo Iacono: autore indipendente, volontario per oltre venticinque anni e osservatore della società, delle istituzioni e delle fragilità umane.'),
+          'library.html':('Books by Giuseppe Lo Iacono | English Library','English books by Giuseppe Lo Iacono: novels and essays on consciousness, desire, society and the human condition, with covers and purchase links.'),
+          'the-theory-of-desire.html':('The Theory of Desire | Novel by Giuseppe Lo Iacono','The Theory of Desire is the English edition of the novel by Giuseppe Lo Iacono: an inquiry into desire, consciousness and the search for meaning.'),
+          'teoria-del-desiderio.html':('La teoria del desiderio | Romanzo di Giuseppe Lo Iacono','La teoria del desiderio, romanzo di Giuseppe Lo Iacono: un viaggio tra desiderio, coscienza e ricerca di senso, con trama, estratti e dove acquistarlo.'),
+          'contatti.html':('Contatti | Giuseppe Lo Iacono','Contatta Giuseppe Lo Iacono, autore indipendente: informazioni su libri, presentazioni, collaborazioni e attività culturali.'),
+          'diario.html':('Diario di Giuseppe Lo Iacono | Osservazioni e riflessioni','Il diario di Giuseppe Lo Iacono: osservazioni, riflessioni e appunti su società, coscienza, desiderio e vita quotidiana.'),
+          'newsletter.html':('Newsletter di Giuseppe Lo Iacono | Libri e riflessioni','Iscriviti alla newsletter di Giuseppe Lo Iacono per ricevere novità su libri, articoli e riflessioni su coscienza, desiderio e società.'),
+          'archivio-osservazioni.html':('Archivio delle osservazioni | Giuseppe Lo Iacono','Archivio delle osservazioni di Giuseppe Lo Iacono: testi e raccolte sull’osservazione della società, della coscienza e della condizione umana.'),
+          'teoria-dell-osservazione.html':('Teoria dell’osservazione | Giuseppe Lo Iacono','La teoria dell’osservazione di Giuseppe Lo Iacono: osservatore, coscienza e realtà in un percorso di riflessione tra filosofia e vita quotidiana.'),
+          'faq.html':('Domande frequenti | Giuseppe Lo Iacono','Domande frequenti su Giuseppe Lo Iacono, i suoi libri, le edizioni in inglese e come acquistarle o contattare l’autore.'),
+          }
+          SAMEAS=['https://www.facebook.com/giuseppeloiaconoautore','https://www.instagram.com/giuseppe_lo_iacono_autore','https://www.youtube.com/@giuseppeloiacono','https://www.amazon.it/stores/author/B0C1J2K7X9']
+          def clean(s):
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s or ''))).strip()
+          def esc(s):
+              return html.escape(s,quote=True)
+          def get_attr(tag,name):
+              m=re.search(name+r'\s*=\s*["\']([^"\']*)["\']',tag,re.I)
+              return m.group(1) if m else ''
+          def absolutize(u):
+              u=html.unescape((u or '').strip())
+              if not u:
+                  return BASE+'io.jpg'
+              if u.startswith('http'):
+                  return quote(u,safe=":/?&=%#")
+              return BASE+quote(u.lstrip('./'),safe="/?&=%#")
+          def walk(o):
+              if isinstance(o,dict):
+                  if o.get('@type')=='Person' and 'Lo Iacono' in str(o.get('name','')):
+                      cur=o.get('sameAs') or []
+                      if isinstance(cur,str): cur=[cur]
+                      o['sameAs']=list(dict.fromkeys(cur+SAMEAS))
+                  for v in o.values(): walk(v)
+              elif isinstance(o,list):
+                  for v in o: walk(v)
+          def parent_of(fn):
+              if fn in BOOKS:
+                  return ('Library','library.html') if fn in EN else ('Libri','libri.html')
+              if fn in ARTICLES:
+                  return ('Blog','blog.html')
+              if fn in EN:
+                  return ('Library','library.html')
+              return None
+          hashes={}
+          for p in Path('.').glob('*.html'):
+              if p.name in SKIP or (p.name.startswith('google') and len(p.name)>20):
+                  hashes[p.name]=hashlib.sha256(p.read_bytes()).hexdigest()
+          changed=[]
+          files=sorted([p for p in Path('.').glob('*.html') if p.name not in SKIP and not (p.name.startswith('google') and len(p.name)>20)])
+          for path in files:
+              fn=path.name
+              s=path.read_text(encoding='utf-8',errors='ignore')
+              orig=s
+              if '</head>' not in s.lower():
+                  print('SKIP no head',fn); continue
+              lang='en' if fn in EN else 'it'
+              s=re.sub(r'<html([^>]*)>',lambda m:'<html'+re.sub(r'\s+lang=["\'][^"\']*["\']','',m.group(1))+' lang="'+lang+'">',s,count=1,flags=re.I)
+              url=BASE if fn=='index.html' else BASE+fn
+              tm=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
+              title=clean(tm.group(1)) if tm else ''
+              dm=re.search(r'<meta[^>]+name=["\']description["\'][^>]*>',s,re.I)
+              desc=clean(get_attr(dm.group(0),'content')) if dm else ''
+              if fn in META:
+                  title,desc=META[fn]
+              if not title:
+                  h=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.I|re.S)
+                  title=(clean(h.group(1)) if h else fn[:-5].replace('-',' ').title())+' | Giuseppe Lo Iacono'
+              if len(desc)<80:
+                  for pm in re.finditer(r'<p[^>]*>(.*?)</p>',s,re.I|re.S):
+                      t=clean(pm.group(1))
+                      if len(t)>=80:
+                          desc=t[:157].rsplit(' ',1)[0].rstrip(' ,;:')+'.'
+                          break
+              if len(desc)<50:
+                  desc=('Scopri '+title.split('|')[0].strip()+' sul sito ufficiale di Giuseppe Lo Iacono, autore indipendente: libri, articoli e riflessioni su coscienza e società.')[:157]
+              if tm:
+                  s=s[:tm.start()]+'<title>'+esc(title)+'</title>'+s[tm.end():]
+              else:
+                  s=re.sub(r'</head>','<title>'+esc(title)+'</title>\n</head>',s,count=1,flags=re.I)
+              desc_tag='<meta name="description" content="'+esc(desc)+'">'
+              dm=re.search(r'<meta[^>]+name=["\']description["\'][^>]*>',s,re.I)
+              if dm:
+                  s=s[:dm.start()]+desc_tag+s[dm.end():]
+              else:
+                  s=re.sub(r'(<title[^>]*>.*?</title>)',r'\1\n'+desc_tag,s,count=1,flags=re.I|re.S)
+              ogm=re.search(r'<meta[^>]+property=["\']og:image["\'][^>]*>',s,re.I)
+              image=get_attr(ogm.group(0),'content') if ogm else ''
+              if not image:
+                  imgs=re.findall(r'<img[^>]+>',s,re.I)
+                  cand=[get_attr(t,'src') for t in imgs if 'copertin' in get_attr(t,'src').lower() or 'cover' in get_attr(t,'src').lower()]
+                  if not cand:
+                      cand=[get_attr(t,'src') for t in imgs if 'logo' not in get_attr(t,'src').lower()]
+                  image=cand[0] if cand else 'io.jpg'
+              image=absolutize(image)
+              img_alt=('Cover of ' if lang=='en' else 'Immagine di ')+title.split('|')[0].strip()
+              s=re.sub(r'<link[^>]+rel=["\']canonical["\'][^>]*>\s*','',s,flags=re.I)
+              s=re.sub(r'<meta[^>]+(?:property|name)=["\'](?:og:[^"\']+|twitter:[^"\']+|robots|author)["\'][^>]*>\s*','',s,flags=re.I)
+              ogtype='article' if fn in ARTICLES else 'book' if fn in BOOKS else 'profile' if fn=='chi-sono.html' else 'website'
+              robots='noindex, follow' if fn in NOINDEX else 'index, follow, max-image-preview:large, max-snippet:-1'
+              block=[]
+              block.append('<link rel="canonical" href="'+url+'">')
+              block.append('<meta name="robots" content="'+robots+'">')
+              block.append('<meta name="author" content="Giuseppe Lo Iacono">')
+              block.append('<meta property="og:type" content="'+ogtype+'">')
+              block.append('<meta property="og:locale" content="'+('en_US' if lang=='en' else 'it_IT')+'">')
+              block.append('<meta property="og:site_name" content="Giuseppe Lo Iacono">')
+              block.append('<meta property="og:title" content="'+esc(title)+'">')
+              block.append('<meta property="og:description" content="'+esc(desc)+'">')
+              block.append('<meta property="og:url" content="'+url+'">')
+              block.append('<meta property="og:image" content="'+esc(image)+'">')
+              block.append('<meta property="og:image:alt" content="'+esc(img_alt)+'">')
+              block.append('<meta name="twitter:card" content="summary_large_image">')
+              block.append('<meta name="twitter:title" content="'+esc(title)+'">')
+              block.append('<meta name="twitter:description" content="'+esc(desc)+'">')
+              block.append('<meta name="twitter:image" content="'+esc(image)+'">')
+              block.append('<meta name="twitter:image:alt" content="'+esc(img_alt)+'">')
+              pairs={'libri.html':('en','library.html'),'library.html':('it','libri.html'),'teoria-del-desiderio.html':('en','the-theory-of-desire.html'),'the-theory-of-desire.html':('it','teoria-del-desiderio.html')}
+              if fn in pairs and 'hreflang' not in s:
+                  hl,hf=pairs[fn]
+                  block.append('<link rel="alternate" hreflang="'+lang+'" href="'+url+'">')
+                  block.append('<link rel="alternate" hreflang="'+hl+'" href="'+BASE+hf+'">')
+                  block.append('<link rel="alternate" hreflang="x-default" href="'+url+'">')
+              # JSON-LD: valida, ripara sameAs, rimuove blocchi non analizzabili
+              has_ld=False; has_crumb=False
+              def fix_ld(m):
+                  global_dummy=None
+                  nonlocal_has=[False]
+                  try:
+                      data=json.loads(m.group(1))
+                  except Exception as e:
+                      print('JSON-LD non valido rimosso',fn,e)
+                      return ''
+                  walk(data)
+                  return '<script type="application/ld+json">\n'+json.dumps(data,ensure_ascii=False,indent=2)+'\n</script>'
+              # conteggio prima della sostituzione
+              ld_blocks=re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.I|re.S)
+              for b in ld_blocks:
+                  try:
+                      json.loads(b); has_ld=True
+                      if 'BreadcrumbList' in b: has_crumb=True
+                  except Exception:
+                      pass
+              s=re.sub(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',fix_ld,s,flags=re.I|re.S)
+              extra=[]
+              if not has_ld and fn not in NOINDEX:
+                  typ='Article' if fn in ARTICLES else 'Book' if fn in BOOKS else 'CollectionPage' if fn in COLLECTIONS else 'ProfilePage' if fn=='chi-sono.html' else 'WebPage'
+                  ent={'@context':'https://schema.org','@type':typ,'@id':url+'#'+('article' if typ=='Article' else 'webpage'),'url':url,'name':title,'headline':title,'description':desc,'inLanguage':lang,'image':image,'author':{'@type':'Person','@id':BASE+'#author','name':'Giuseppe Lo Iacono','url':BASE+'chi-sono.html'},'isPartOf':{'@type':'WebSite','@id':BASE+'#website','name':'Giuseppe Lo Iacono','url':BASE}}
+                  if typ=='Book':
+                      ent.pop('headline',None)
+                  extra.append('<script type="application/ld+json">\n'+json.dumps(ent,ensure_ascii=False,indent=2)+'\n</script>')
+              if fn not in ('index.html',) and fn not in NOINDEX and not has_crumb:
+                  items=[{'@type':'ListItem','position':1,'name':'Home','item':BASE}]
+                  par=parent_of(fn)
+                  if par:
+                      items.append({'@type':'ListItem','position':2,'name':par[0],'item':BASE+par[1]})
+                  items.append({'@type':'ListItem','position':len(items)+1,'name':title.split('|')[0].strip(),'item':url})
+                  crumb={'@context':'https://schema.org','@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':items}
+                  extra.append('<script type="application/ld+json">\n'+json.dumps(crumb,ensure_ascii=False,indent=2)+'\n</script>')
+              insert='\n'.join(block+extra)+'\n'
+              s=re.sub(r'</head>',insert+'</head>',s,count=1,flags=re.I)
+              # alt e caricamento immagini
+              counter=[0]
+              def fix_img(m):
+                  tag=m.group(0); counter[0]+=1
+                  src=get_attr(tag,'src')
+                  alt=get_attr(tag,'alt')
+                  if not alt.strip():
+                      base=re.sub(r'\.(png|jpe?g|webp|gif)$','',src.split('/')[-1],flags=re.I)
+                      base=clean(base.replace('-',' ').replace('_',' '))
+                      newalt=(base[:1].upper()+base[1:]) if base else title.split('|')[0].strip()
+                      if 'alt=' in tag.lower():
+                          tag=re.sub(r'alt\s*=\s*["\'][^"\']*["\']','alt="'+esc(newalt)+'"',tag,count=1,flags=re.I)
+                      else:
+                          tag=tag[:-1].rstrip()+' alt="'+esc(newalt)+'">'
+                  if 'decoding=' not in tag.lower():
+                      tag=tag[:-1].rstrip()+' decoding="async">'
+                  if counter[0]>1 and 'loading=' not in tag.lower() and 'fetchpriority' not in tag.lower():
+                      tag=tag[:-1].rstrip()+' loading="lazy">'
+                  return tag
+              s=re.sub(r'<img[^>]+>',fix_img,s,flags=re.I)
+              # link interni forti + breadcrumb visibile, senza toccare il layout esistente
+              if fn not in NOINDEX and 'seo-internal-links' not in s:
+                  if lang=='en':
+                      links=[('index.html','Home'),('library.html','English Library'),('the-theory-of-desire.html','The Theory of Desire'),('libri.html','Libri in italiano'),('blog.html','Blog'),('chi-sono.html','About the author'),('contatti.html','Contact')]
+                      heading='Continue exploring'
+                  else:
+                      links=[('index.html','Home'),('libri.html','Libri di Giuseppe Lo Iacono'),('blog.html','Blog'),('chi-sono.html','Chi è Giuseppe Lo Iacono'),('teoria-del-desiderio.html','La teoria del desiderio'),('library.html','Library in English'),('the-theory-of-desire.html','The Theory of Desire'),('contatti.html','Contatti')]
+                      heading='Continua a esplorare'
+                  anchors=' '.join('<a href="'+h+'" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">'+esc(l)+'</a>' for h,l in links if h!=fn)
+                  par=parent_of(fn)
+                  crumb_html='<a href="index.html" style="color:inherit">Home</a>'
+                  if par and par[1]!=fn:
+                      crumb_html+=' &rsaquo; <a href="'+par[1]+'" style="color:inherit">'+esc(par[0])+'</a>'
+                  crumb_html+=' &rsaquo; <span aria-current="page">'+esc(title.split('|')[0].strip())+'</span>'
+                  nav=('<!-- seo-internal-links -->\n<nav aria-label="'+heading+'" style="max-width:960px;margin:0 auto;padding:28px 20px;text-align:center;line-height:1.9;font-family:inherit">'
+                       '<p aria-label="Breadcrumb" style="margin:0 0 10px;font-size:.92rem">'+crumb_html+'</p>'
+                       '<p style="margin:0 0 8px;font-weight:600">'+heading+'</p><p style="margin:0">'+anchors+'</p></nav>\n')
+                  fm=re.search(r'<footer\b',s,re.I)
+                  if fm:
+                      s=s[:fm.start()]+nav+s[fm.start():]
+                  elif '</body>' in s.lower():
+                      s=re.sub(r'</body>',nav+'</body>',s,count=1,flags=re.I)
+                  else:
+                      s=s+nav
+              if s!=orig:
+                  path.write_text(s,encoding='utf-8')
+                  changed.append(fn)
+          # sitemap coerente: tutte le pagine indicizzabili presenti nel repo
+          old={}
+          sm=Path('sitemap.xml')
+          if sm.exists():
+              for loc,lm in re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>',sm.read_text(encoding='utf-8',errors='ignore')):
+                  old[loc.strip()]=lm.strip()
+          order={'index.html':0,'libri.html':1,'blog.html':2,'chi-sono.html':3,'library.html':4,'the-theory-of-desire.html':5,'teoria-del-desiderio.html':6}
+          pages=[p.name for p in Path('.').glob('*.html') if p.name not in NOINDEX and not (p.name.startswith('google') and len(p.name)>20)]
+          pages.sort(key=lambda x:(order.get(x,50),x))
+          out=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          for fn in pages:
+              url=BASE if fn=='index.html' else BASE+fn
+              if fn=='index.html': pr,cf='1.0','weekly'
+              elif fn in order: pr,cf='0.9','weekly'
+              elif fn in BOOKS or fn in ARTICLES: pr,cf='0.8','monthly'
+              elif fn in ('privacy.html','cookie.html','diritti.html'): pr,cf='0.3','yearly'
+              else: pr,cf='0.6','monthly'
+              lm=TODAY if fn in changed else old.get(url,TODAY)
+              out += ['  <url>','    <loc>'+url+'</loc>','    <lastmod>'+lm+'</lastmod>','    <changefreq>'+cf+'</changefreq>','    <priority>'+pr+'</priority>','  </url>']
+          out.append('</urlset>')
+          sm.write_text('\n'.join(out)+'\n',encoding='utf-8')
+          robots=Path('robots.txt')
+          rt=robots.read_text(encoding='utf-8',errors='ignore') if robots.exists() else 'User-agent: *\nAllow: /\n'
+          if 'Sitemap:' not in rt:
+              rt=rt.rstrip()+'\n\nSitemap: '+BASE+'sitemap.xml\n'
+              robots.write_text(rt,encoding='utf-8')
+          # verifiche finali
+          for path in files:
+              fn=path.name; s=path.read_text(encoding='utf-8',errors='ignore')
+              if '</head>' not in s.lower(): continue
+              url=BASE if fn=='index.html' else BASE+fn
+              assert s.count('rel="canonical"')==1 and ('href="'+url+'"') in s, ('canonical',fn)
+              assert 'property="og:title"' in s and 'property="og:image"' in s, ('og',fn)
+              assert re.search(r'<title[^>]*>.+</title>',s,re.I|re.S), ('title',fn)
+              for b in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.I|re.S):
+                  json.loads(b)
+              if fn not in NOINDEX:
+                  assert 'seo-internal-links' in s, ('links',fn)
+                  if fn!='index.html':
+                      assert 'BreadcrumbList' in s, ('breadcrumb',fn)
+              for tag in re.findall(r'<img[^>]+>',s,re.I):
+                  assert get_attr(tag,'alt').strip(), ('alt',fn,tag[:120])
+          for name,h in hashes.items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==h, ('file protetto modificato',name)
+          print('Pagine modificate:',len(changed),changed)
+          print('URL in sitemap:',len(pages))
+          print('Verifiche SEO superate')
+          PY
+      - name: Commit delle correzioni
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m 'SEO: canonical, Open Graph, JSON-LD, breadcrumb e link interni'
+            git push
+          fi
