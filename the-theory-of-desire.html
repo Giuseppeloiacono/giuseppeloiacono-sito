@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZWXQ4MQWM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -8,467 +9,132 @@
     gtag('js', new Date());
     gtag('config', 'G-QZWXQ4MQWM');
   </script>
-
   <meta name="google-site-verification" content="asLTefzTvt8wuUHEjfitOZeD4Xc5Qb8f6eYe8JS1WxM">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>The Theory of Desire | Novel by Giuseppe Lo Iacono</title>
+  <title>The Theory of Desire | Giuseppe Lo Iacono</title>
   <meta name="description" content="The Theory of Desire is the English edition of the novel by Giuseppe Lo Iacono: an inquiry into desire, consciousness and the search for meaning.">
-
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{font-family:Arial,Helvetica,sans-serif;background:#efe7db;color:#222;line-height:1.75}
-    a{text-decoration:none;color:inherit}
-    img{width:100%;display:block}
-
-    :root{
-      --paper:#fffaf3;
-      --text:#222222;
-      --muted:#5d5a55;
-      --line:rgba(0,0,0,.10);
-      --red:#8b1e24;
-      --red-dark:#6f171c;
-    }
-
-    header{
-      padding:34px 22px 70px;
-      background:linear-gradient(135deg,#e8ddcd 0%,#efe7db 45%,#f5eee5 100%);
-    }
-
-    nav{
-      width:min(1180px, calc(100% - 40px));
-      margin:0 auto 60px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:34px;
-      background:rgba(255,250,243,.42);
-      border:1px solid rgba(139,30,36,.10);
-      border-radius:28px;
-      padding:18px 24px;
-      box-shadow:0 18px 45px rgba(85,60,42,.10);
-      backdrop-filter:blur(8px);
-    }
-
-    .logo img{width:390px;max-width:100%;display:block}
-
-    .nav-links{
-      display:flex;
-      gap:28px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-      align-items:center;
-    }
-
-    nav a{
-      color:var(--text);
-      font-family:"Cormorant Garamond", Georgia, serif;
-      font-size:1.35rem;
-      font-weight:600;
-      letter-spacing:.5px;
-      white-space:nowrap;
-      transition:all .25s ease;
-    }
-
-    nav a:hover{color:var(--red)}
-
-    main{
-      width:min(1120px, calc(100% - 40px));
-      margin:0 auto;
-      padding:70px 0;
-    }
-
-    .breadcrumb{
-      font-size:.95rem;
-      margin-bottom:28px;
-      color:var(--muted);
-    }
-
-    .breadcrumb a{
-      color:var(--red);
-      font-weight:bold;
-    }
-
-    .book-hero{
-      display:grid;
-      grid-template-columns:360px 1fr;
-      gap:50px;
-      align-items:center;
-      background:var(--paper);
-      border:1px solid var(--line);
-      border-radius:22px;
-      padding:46px;
-    }
-
-    .book-cover img{
-      border-radius:12px;
-      border:1px solid var(--line);
-      box-shadow:0 24px 60px rgba(0,0,0,.18);
-    }
-
-    .tag{
-      color:var(--red);
-      text-transform:uppercase;
-      letter-spacing:3px;
-      margin-bottom:18px;
-      font-size:.82rem;
-      font-weight:800;
-    }
-
-    h1{
-      font-family:"Cormorant Garamond", Georgia, serif;
-      font-size:clamp(3rem,7vw,5.8rem);
-      line-height:.92;
-      letter-spacing:-2px;
-      color:var(--text);
-      margin-bottom:22px;
-    }
-
-    h2{
-      font-family:"Cormorant Garamond", Georgia, serif;
-      font-size:clamp(2rem,4vw,3.2rem);
-      color:var(--text);
-      line-height:1.1;
-      margin-bottom:22px;
-    }
-
-    h3{
-      font-family:"Cormorant Garamond", Georgia, serif;
-      font-size:1.7rem;
-      margin-bottom:12px;
-      color:var(--text);
-    }
-
-    p{
-      color:var(--muted);
-      margin-bottom:18px;
-      font-size:1.08rem;
-    }
-
-    .quote{
-      font-style:italic;
-      color:var(--text);
-      border-left:3px solid var(--red);
-      padding-left:18px;
-      margin:24px 0;
-    }
-
-    .btn{
-      display:inline-block;
-      padding:13px 24px;
-      border-radius:999px;
-      background:var(--red);
-      color:#fff;
-      font-weight:bold;
-      margin:8px 8px 8px 0;
-      transition:transform .25s ease,background .25s ease;
-    }
-
-    .btn:hover{
-      transform:translateY(-2px);
-      background:var(--red-dark);
-    }
-
-    .btn.outline{
-      background:transparent;
-      border:1px solid var(--red);
-      color:var(--red);
-    }
-
-    section{margin-top:80px}
-
-    .panel{
-      background:var(--paper);
-      border:1px solid var(--line);
-      border-radius:18px;
-      padding:42px;
-    }
-
-    .details{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:22px;
-      margin-top:26px;
-    }
-
-    .detail-card{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:24px;
-    }
-
-    .detail-card strong{
-      display:block;
-      color:var(--text);
-      margin-bottom:6px;
-    }
-
-    .related{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:26px;
-    }
-
-    .related-card{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:26px;
-    }
-
-    .related-card a{
-      color:var(--red);
-      font-weight:bold;
-    }
-
-    footer{
-      text-align:center;
-      background:#eee6dc;
-      color:#555;
-      padding:30px;
-      margin-top:80px;
-    }
-
-    footer p{color:#555;margin:0}
-
-    @media(max-width:900px){
-      nav{
-        flex-direction:column;
-        align-items:flex-start;
-        margin-bottom:45px;
-      }
-
-      .nav-links{
-        justify-content:flex-start;
-        gap:16px;
-      }
-
-      .book-hero{
-        grid-template-columns:1fr;
-      }
-
-      .details,
-      .related{
-        grid-template-columns:1fr;
-      }
-    }
-
-    @media(max-width:600px){
-      header{padding:26px 18px 55px}
-      main{width:min(100% - 28px,1120px);padding:52px 0}
-      .book-hero,
-      .panel{padding:28px}
-      nav a{font-size:1.18rem}
-    }
-  </style>
-
+  <link rel="canonical" href="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Giuseppe Lo Iacono">
+  <meta property="og:type" content="book">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Giuseppe Lo Iacono">
+  <meta property="og:title" content="The Theory of Desire | Giuseppe Lo Iacono">
+  <meta property="og:description" content="This book isn't about desire as a fleeting impulse. It's about the quiet, powerful force that shapes every choice we make, every relationship we enter, and every version of ourselves we become.">
+  <meta property="og:url" content="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html">
+  <meta property="og:image" content="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/copertina%20la%20teoria%20del%20desiderio%20inglese%20.png">
+  <meta property="og:image:alt" content="Cover of The Theory of Desire">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Theory of Desire | Giuseppe Lo Iacono">
+  <meta name="twitter:description" content="This book isn't about desire as a fleeting impulse. It's about the quiet, powerful force that shapes every choice we make, every relationship we enter, and every version of ourselves we become.">
+  <meta name="twitter:image" content="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/copertina%20la%20teoria%20del%20desiderio%20inglese%20.png">
+  <meta name="twitter:image:alt" content="Cover of The Theory of Desire">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Book",
-  "name": "The Theory of Desire",
-  "author": {
-    "@type": "Person",
-    "name": "Giuseppe Lo Iacono",
-    "sameAs": [
-      "https://www.facebook.com/giuseppeloiaconoautore",
-      "https://www.instagram.com/giuseppe_lo_iacono_autore",
-      "https://www.youtube.com/@giuseppeloiacono",
-      "https://www.amazon.it/stores/author/B0C1J2K7X9"
-    ],
-    "jobTitle": "Autore indipendente",
-    "url": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/chi-sono.html",
-    "image": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/io.jpg"
-  },
-  "inLanguage": "en",
-  "url": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html",
-  "image": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/copertina la teoria del desiderio inglese .png",
-  "description": "The Theory of Desire, the English edition of the novel by Giuseppe Lo Iacono.",
-  "offers": {
-    "@type": "Offer",
-    "url": "https://www.amazon.com/dp/B0H6FKXLPP",
-    "availability": "https://schema.org/InStock"
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "The Theory of Desire",
+    "author": {"@type": "Person", "name": "Giuseppe Lo Iacono", "url": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/chi-sono.html"},
+    "inLanguage": "en",
+    "bookFormat": "EBook",
+    "url": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html",
+    "image": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/copertina%20la%20teoria%20del%20desiderio%20inglese%20.png",
+    "description": "This book isn't about desire as a fleeting impulse. It's about the quiet, powerful force that shapes every choice we make, every relationship we enter, and every version of ourselves we become. An intense story about desire, choices, emotions, and the hidden truths that run through the characters' lives.",
+    "offers": {"@type": "Offer", "price": "4.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://payhip.com/b/rRIQU"}
   }
-}
-</script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="alternate" hreflang="en" href="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html">
-<link rel="alternate" hreflang="it" href="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/teoria-del-desiderio.html">
-<link rel="alternate" hreflang="x-default" href="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html#breadcrumb",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Library",
-      "item": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/library.html"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "The Theory of Desire",
-      "item": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html"
-    }
-  ]
-}
-</script>
-<link rel="canonical" href="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="author" content="Giuseppe Lo Iacono">
-<meta property="og:type" content="book">
-<meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="Giuseppe Lo Iacono">
-<meta property="og:title" content="The Theory of Desire | Novel by Giuseppe Lo Iacono">
-<meta property="og:description" content="The Theory of Desire is the English edition of the novel by Giuseppe Lo Iacono: an inquiry into desire, consciousness and the search for meaning.">
-<meta property="og:url" content="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html">
-<meta property="og:image" content="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/copertina%20la%20teoria%20del%20desiderio%20inglese%20.png">
-<meta property="og:image:alt" content="Cover of The Theory of Desire">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Theory of Desire | Novel by Giuseppe Lo Iacono">
-<meta name="twitter:description" content="The Theory of Desire is the English edition of the novel by Giuseppe Lo Iacono: an inquiry into desire, consciousness and the search for meaning.">
-<meta name="twitter:image" content="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/copertina%20la%20teoria%20del%20desiderio%20inglese%20.png">
-<meta name="twitter:image:alt" content="Cover of The Theory of Desire">
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html#breadcrumb",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/"},
+      {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/library.html"},
+      {"@type": "ListItem", "position": 3, "name": "The Theory of Desire", "item": "https://giuseppeloiacono.github.io/giuseppeloiacono-sito/the-theory-of-desire.html"}
+    ]
+  }
+  </script>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#050505;color:#eeeeee;line-height:1.8;margin:0;padding:0}
+    .container{max-width:1100px;margin:auto;padding:40px 20px}
+    .hero{display:grid;grid-template-columns:350px 1fr;gap:40px;align-items:center}
+    .hero img{width:100%;border-radius:20px;box-shadow:0 0 30px rgba(0,0,0,.5)}
+    .badge{display:inline-block;padding:8px 14px;background:#c1121f;border-radius:999px;font-size:.9rem;font-weight:bold;margin-bottom:20px}
+    .subtitle{color:#c1121f;font-weight:bold;margin-bottom:20px;text-transform:uppercase;letter-spacing:2px}
+    h1{font-size:3rem;margin-bottom:20px;line-height:1.1}
+    .description{font-size:1.15rem;color:#ccc}
+    .price{font-size:1.2rem;font-weight:bold;margin-top:20px}
+    .price span{color:#c1121f}
+    .quote{font-size:1.3rem;font-style:italic;border-left:4px solid #c1121f;padding-left:20px;margin:30px 0}
+    .button{display:inline-block;margin-top:30px;background:#c1121f;color:#fff;padding:15px 25px;border-radius:30px;text-decoration:none;font-weight:bold;transition:.25s}
+    .button:hover{background:#96101a;transform:translateY(-2px)}
+    .back{display:inline-block;margin-bottom:40px;color:#c1121f;text-decoration:none}
+    section{margin-top:80px}
+    h2{font-size:2rem;margin-bottom:20px}
+    p{color:#ccc}
+    strong{color:#fff}
+    .details{margin-top:20px}
+    .details li{color:#ccc}
+    .related{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+    .related a{display:block;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;color:#fff;text-decoration:none}
+    .related a:hover{border-color:#c1121f}
+    .related span{display:block;color:#c1121f;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+    .journey{margin-top:80px;padding:55px 35px;text-align:center;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:radial-gradient(circle at 50% 0%,rgba(193,18,31,.16),transparent 34%),linear-gradient(135deg,#111,#1a1112)}
+    .journey a{color:#c1121f;text-decoration:none;font-weight:bold}
+    footer{text-align:center;color:#777;padding:40px 20px}
+    footer a{color:#c1121f;text-decoration:none}
+    @media(max-width:800px){.hero{grid-template-columns:1fr}.related{grid-template-columns:1fr}h1{font-size:2.2rem}}
+  </style>
 </head>
-
 <body>
-
-<header>
-  <nav>
-    <div class="logo">
-      <a href="index.html">
-        <img src="logo-giuseppe-lo-iacono.png" alt="Giuseppe Lo Iacono" decoding="async">
-      </a>
+  <div class="container">
+    <a class="back" href="library.html">&larr; Back to the Library</a>
+    <div class="hero">
+      <img src="copertina la teoria del desiderio inglese .png" alt="Cover of The Theory of Desire by Giuseppe Lo Iacono">
+      <div>
+        <span class="badge">English edition</span>
+        <h1>The Theory of Desire</h1>
+        <p class="subtitle">A novel about desire</p>
+        <p class="description"><strong>The Theory of Desire</strong> is the English edition of the novel by Giuseppe Lo Iacono. A narrative journey that explores desire not as a simple impulse, but as a force capable of revealing fragilities, contradictions, fears, and the hidden parts of human beings.</p>
+        <p class="description">The book leads the reader into a psychological and emotional story, where every choice opens a crack between what is shown and what one tries to hide.</p>
+        <p class="price">&euro;4.99 <span>&middot; eBook &mdash; PDF &middot; Payhip</span></p>
+        <a class="button" href="https://payhip.com/b/rRIQU">Buy on Payhip &mdash; &euro;4.99</a>
+        <p style="margin-top:16px;font-size:14px;">Also available in Italian: <a href="teoria-del-desiderio.html" style="color:#fff;">La Teoria del Desiderio</a></p>
+        <p style="margin-top:8px;font-size:14px;">Also on Amazon: <a href="https://www.amazon.com/dp/B0H6FKXLPP" style="color:#fff;">Kindle</a> &middot; <a href="https://www.amazon.com/dp/B0H6FHKLW1" style="color:#fff;">Paperback</a></p>
+      </div>
     </div>
-
-    <div class="nav-links">
-      <a href="blog.html">Reflections</a>
-      <a href="index.html#libri">Books</a>
-      <a href="library.html">Library</a>
-      <a href="index.html#english-books">International</a>
-      <a href="echo.html">ECHO</a>
-      <a href="chi-sono.html">About me</a>
-      <a href="community.html">Community</a>
-      <a href="index.html#contatti">Contact</a>
+    <p class="quote">&ldquo;Desire is not what you feel. It&rsquo;s who you are becoming.&rdquo;</p>
+    <section>
+      <h2>About the book</h2>
+      <p>This book isn&rsquo;t about desire as a fleeting impulse. It&rsquo;s about the quiet, powerful force that shapes every choice we make, every relationship we enter, and every version of ourselves we become.</p>
+      <p>This novel explores desire as an ambiguous and profound territory: something that can bring people closer, confuse, wound, and transform. It does not merely recount a relationship or an emotional tension, but the way people seek answers through what they want, what they fear, and what they cannot bring themselves to admit.</p>
+      <p>The narrative moves through emotions, choices, silences, and hidden truths, bringing one central question to the surface: how well do we truly know what we desire?</p>
+      <p><em>&ldquo;A book that quietly changes the way you think.&rdquo; &mdash; Amazon review</em></p>
+      <ul class="details">
+        <li><strong>Format:</strong> eBook &mdash; PDF</li>
+        <li><strong>Language:</strong> English</li>
+        <li><strong>Available on:</strong> Payhip &mdash; instant download after purchase</li>
+      </ul>
+    </section>
+    <section>
+      <h2>You may also like</h2>
+      <div class="related">
+        <a href="the-heart-of-echo.html"><span>Dystopian novel</span>The Heart of ECHO</a>
+        <a href="the-know-it-all-narrator.html"><span>Essay &middot; Testimony</span>The Know-It-All Narrator</a>
+        <a href="the-kingdom-of-virtual-darkness.html"><span>Dystopian novel</span>The Kingdom of Virtual Darkness</a>
+      </div>
+    </section>
+    <div class="journey">
+      <h2>Continue the journey</h2>
+      <p>Every book begins with a question. And some questions continue even after the last page.</p>
+      <p><a href="library.html">&larr; Back to the Library</a> &middot; <a href="chi-sono.html">About the author &rarr;</a></p>
     </div>
-  </nav>
-</header>
-
-<main>
-
-  <div class="breadcrumb">
-    <a href="index.html">Home</a> / <a href="library.html">Library</a> / The Theory of Desire
   </div>
-
-  <section class="book-hero">
-    <div class="book-cover">
-      <img src="copertina la teoria del desiderio inglese .png" alt="Cover of The Theory of Desire by Giuseppe Lo Iacono" decoding="async" loading="lazy">
-    </div>
-
-    <div>
-      <div class="tag">English edition · Amazon</div>
-
-      <h1>The Theory of Desire</h1>
-
-      <p class="quote">
-        An intense story about desire, choices, and the hidden truths that run through the characters' lives.
-      </p>
-
-      <p>
-        <strong>The Theory of Desire</strong> is the English edition of the novel by Giuseppe Lo Iacono.
-        A narrative journey that explores desire not as a simple impulse,
-        but as a force capable of revealing fragilities, contradictions, fears, and the hidden parts of human beings.
-      </p>
-
-      <p>
-        The book leads the reader into a psychological and emotional story,
-        where every choice opens a crack between what is shown and what one tries to hide.
-      </p>
-
-      <a class="btn" href="https://www.amazon.com/dp/B0H6FKXLPP" target="_blank">Buy on Amazon</a>
-      <a class="btn outline" href="library.html">Back to the Library</a>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>What it is about</h2>
-
-    <p>
-      This novel explores desire as an ambiguous and profound territory:
-      something that can bring people closer, confuse, wound, and transform.
-      It does not merely recount a relationship or an emotional tension,
-      but the way people seek answers through what they want,
-      what they fear, and what they cannot bring themselves to admit.
-    </p>
-
-    <p>
-      The narrative moves through emotions, choices, silences, and hidden truths,
-      bringing one central question to the surface:
-      how well do we truly know what we desire?
-    </p>
-
-    <div class="details">
-      <div class="detail-card">
-        <strong>Language</strong>
-        English
-      </div>
-
-      <div class="detail-card">
-        <strong>Available on</strong>
-        Amazon
-      </div>
-
-      <div class="detail-card">
-        <strong>Author</strong>
-        Giuseppe Lo Iacono
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>More publications in English</h2>
-
-    <div class="related">
-      <div class="related-card">
-        <h3>Tomorrow Never Comes</h3>
-        <p>An ebook about time, the tendency to put things off, and the life we keep waiting for.</p>
-        <a href="tomorrow-never-comes.html">Discover the book</a>
-      </div>
-
-      <div class="related-card">
-        <h3>The Invisible Map</h3>
-        <p>A journey through the invisible processes behind thoughts, emotions, and decisions.</p>
-        <a href="the-invisible-map.html">Discover the book</a>
-      </div>
-
-      <div class="related-card">
-        <h3>Who Observes Whom</h3>
-        <p>A reflection on the way we observe others, ourselves, and reality.</p>
-        <a href="who-observes-whom.html">Discover the book</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- seo-internal-links -->
-<nav aria-label="Continue exploring" style="max-width:960px;margin:0 auto;padding:28px 20px;text-align:center;line-height:1.9;font-family:inherit"><p aria-label="Breadcrumb" style="margin:0 0 10px;font-size:.92rem"><a href="index.html" style="color:inherit">Home</a> &rsaquo; <a href="library.html" style="color:inherit">Library</a> &rsaquo; <span aria-current="page">The Theory of Desire</span></p><p style="margin:0 0 8px;font-weight:600">Continue exploring</p><p style="margin:0"><a href="index.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">Home</a> <a href="library.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">English Library</a> <a href="libri.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">Libri in italiano</a> <a href="blog.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">Blog</a> <a href="chi-sono.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">About the author</a> <a href="community.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;display:inline-block">Contact</a></p></nav>
-<footer>
-  <p>© 2026 Giuseppe Lo Iacono – All rights reserved</p>
-</footer>
-
+  <footer>
+    <p>&copy; 2026 Giuseppe Lo Iacono &mdash; All rights reserved</p>
+    <p><a href="index.html">Home</a> &middot; <a href="libri.html">Libri in italiano</a> &middot; <a href="blog.html">Blog</a> &middot; <a href="community.html">Contact</a></p>
+  </footer>
 </body>
 </html>
