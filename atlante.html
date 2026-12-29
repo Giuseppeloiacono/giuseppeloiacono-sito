@@ -62,39 +62,18 @@ outline-offset:3px;
 background:radial-gradient(circle, rgba(255,214,130,.28), rgba(255,214,130,.06) 55%, transparent 75%);
 box-shadow:0 0 35px rgba(255,214,130,.35);
 }
-/* Posizioni misurate sui cerchi dell'immagine di sfondo (1568 x 1003 px). */
+/* Posizioni misurate sui cerchi dell'immagine di sfondo (1568 x 1003 px).
+   Il collegamento all'Archivio delle osservazioni non è un nodo della
+   mappa: è un normale link testuale nella navigazione in fondo alla
+   pagina, così il nodo LIBRARY resta pulito con la sola scritta
+   LIBRARY e la sua frase. */
 .hotspot.echo{left:50%;top:14%;width:20%;height:23%;}
 .hotspot.libri{left:25%;top:28%;width:22%;height:23%;}
 .hotspot.riflessioni{left:75%;top:28%;width:22%;height:23%;}
 .hotspot.international{left:22%;top:61%;width:24%;height:23%;}
 .hotspot.community{left:77%;top:61%;width:24%;height:23%;}
-.hotspot.archivio{left:36%;top:82%;width:20%;height:20%;}
 .hotspot.chisono{left:66%;top:82%;width:22%;height:20%;}
 .hotspot.osservare{left:50%;top:50%;width:22%;height:24%;}
-/* La maschera copre solo la scritta "LIBRARY" dell'immagine (centrata
-   al 36% in orizzontale e all'84% circa in verticale) e lascia visibili
-   l'icona dei libri e il sottotitolo "Risorse da esplorare". */
-.archive-mask{
-position:absolute;
-left:36%;
-top:82.9%;
-transform:translate(-50%,0);
-z-index:2;
-width:14%;
-height:3.6%;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#0a0e14;
-border:1px solid #c8a86a;
-border-radius:999px;
-color:#e8d5a4;
-font-size:13px;
-letter-spacing:.28em;
-text-transform:uppercase;
-pointer-events:none;
-box-shadow:0 6px 20px rgba(0,0,0,.55);
-}
 /* Il pulsante sta sotto la mappa, fuori dalla sezione .atlante, cosi
    non si sovrappone mai ai nodi in basso (LIBRARY / CHI SONO). */
 .back{
@@ -173,10 +152,8 @@ aspect-ratio:1568/1003;
 .hotspot.riflessioni{left:75%;top:28%;}
 .hotspot.international{left:22%;top:61%;}
 .hotspot.community{left:78%;top:61%;}
-.hotspot.archivio{left:36%;top:82%;}
 .hotspot.chisono{left:66%;top:82%;}
 .hotspot.osservare{left:50%;top:50%;}
-.archive-mask{left:36%;top:82.5%;width:24%;height:4.5%;font-size:9px;letter-spacing:.18em;padding:0 6px;}
 .back{font-size:12px;padding:9px 16px;white-space:nowrap;}
 .atlante-nav{padding:22px 16px 30px;}
 }
@@ -192,9 +169,7 @@ aspect-ratio:1568/1003;
 <a class="hotspot riflessioni" href="blog.html" aria-label="Riflessioni: il blog">Riflessioni</a>
 <a class="hotspot international" href="library.html" aria-label="International: la Library in inglese">International</a>
 <a class="hotspot community" href="community.html" aria-label="Community: partecipa al progetto">Community</a>
-<a class="hotspot archivio" href="archivio-osservazioni.html" aria-label="Archivio delle osservazioni">Archivio</a>
 <a class="hotspot chisono" href="chi-sono.html" aria-label="Chi sono: Giuseppe Lo Iacono">Chi sono</a>
-<span class="archive-mask" aria-hidden="true">Archivio</span>
 </section>
 <a class="back" href="index.html">&larr; Torna alla Home</a>
 <nav class="atlante-nav" aria-label="Navigazione del sito">
@@ -207,7 +182,8 @@ aspect-ratio:1568/1003;
 <a href="teoria-del-desiderio.html">La teoria del desiderio</a><span class="sep">&middot;</span>
 <a href="library.html">Library in English</a><span class="sep">&middot;</span>
 <a href="the-theory-of-desire.html">The Theory of Desire</a><span class="sep">&middot;</span>
-<a href="community.html">Contatti</a>
+<a href="community.html">Contatti</a><span class="sep">&middot;</span>
+<a href="archivio-osservazioni.html">Archivio delle osservazioni</a>
 </p>
 </nav>
 </main>
