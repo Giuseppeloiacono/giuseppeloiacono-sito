@@ -22,8 +22,8 @@ jobs:
           TODAY=date.today().isoformat()
           SKIP={'vigliaccheria.html'}
           NOINDEX={'grazie.html','iscrizione-confermata.html'}
-          EN={'library.html','observer-collection.html','the-invisible-map.html','the-theory-of-desire.html'}
-          BOOKS={'teoria-del-desiderio.html','the-theory-of-desire.html','liberazione-anima.html','chi-osserva-chi.html','avventura-particelle.html','mappa-invisibile.html','oscurita-virtuale.html','7-osservazioni.html','echo.html'}
+          EN={'library.html','observer-collection.html','the-heart-of-echo.html','the-theory-of-desire.html','the-know-it-all-narrator.html','the-kingdom-of-virtual-darkness.html','you-are-the-cure.html','the-liberation-of-the-soul.html','the-adventure-of-the-particles.html','cowardice-an-italian-gift.html'}
+          BOOKS={'teoria-del-desiderio.html','the-theory-of-desire.html','liberazione-anima.html','chi-osserva-chi.html','avventura-particelle.html','mappa-invisibile.html','oscurita-virtuale.html','7-osservazioni.html','echo.html','the-heart-of-echo.html','the-know-it-all-narrator.html','the-kingdom-of-virtual-darkness.html','you-are-the-cure.html','the-liberation-of-the-soul.html','the-adventure-of-the-particles.html','cowardice-an-italian-gift.html'}
           ARTICLES={'coscienza-osservatore.html','desiderio-coscienza.html','il-desiderio-e-davvero-libero.html','istituzioni-viste-dallinterno.html','la-paura-di-essere-invisibili.html','osservatore-e-coscienza.html','perche-coscienza-non-basta.html','quando-desiderio-diventa-identita.html','realta-virtuale-coscienza.html'}
           COLLECTIONS={'libri.html','blog.html','library.html','diario.html','archivio-osservazioni.html','observer-collection.html','community.html'}
           META={
@@ -32,7 +32,7 @@ jobs:
           'blog.html':('Blog di Giuseppe Lo Iacono | Coscienza e desiderio','Articoli di Giuseppe Lo Iacono su coscienza, desiderio, osservazione, istituzioni e condizione umana: riflessioni e domande per leggere il presente.'),
           'chi-sono.html':('Chi è Giuseppe Lo Iacono | Autore e osservatore','Chi è Giuseppe Lo Iacono: autore indipendente, volontario per oltre venticinque anni e osservatore della società, delle istituzioni e delle fragilità umane.'),
           'library.html':('Books by Giuseppe Lo Iacono | English Library','English books by Giuseppe Lo Iacono: novels and essays on consciousness, desire, society and the human condition, with covers and purchase links.'),
-          'the-theory-of-desire.html':('The Theory of Desire | Novel by Giuseppe Lo Iacono','The Theory of Desire is the English edition of the novel by Giuseppe Lo Iacono: an inquiry into desire, consciousness and the search for meaning.'),
+          'the-theory-of-desire.html':('The Theory of Desire | Giuseppe Lo Iacono','The Theory of Desire is the English edition of the novel by Giuseppe Lo Iacono: an inquiry into desire, consciousness and the search for meaning.'),
           'teoria-del-desiderio.html':('La teoria del desiderio | Romanzo di Giuseppe Lo Iacono','La teoria del desiderio, romanzo di Giuseppe Lo Iacono: un viaggio tra desiderio, coscienza e ricerca di senso, con trama, estratti e dove acquistarlo.'),
           'contatti.html':('Contatti | Giuseppe Lo Iacono','Contatta Giuseppe Lo Iacono, autore indipendente: informazioni su libri, presentazioni, collaborazioni e attività culturali.'),
           'diario.html':('Diario di Giuseppe Lo Iacono | Osservazioni e riflessioni','Il diario di Giuseppe Lo Iacono: osservazioni, riflessioni e appunti su società, coscienza, desiderio e vita quotidiana.'),
