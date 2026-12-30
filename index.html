@@ -239,6 +239,114 @@
 
     p{color:var(--muted)}
 
+    /* MANIFESTO — SCHEDA INIZIALE */
+
+    .manifesto-hero{
+      width:100vw;
+      margin-left:calc(50% - 50vw);
+      margin-top:-70px;
+      padding:95px 30px;
+      background:
+        radial-gradient(circle at 85% 15%,rgba(139,30,36,.22),transparent 34%),
+        linear-gradient(180deg,#0c0c0b 0%,#111110 100%);
+      color:#e9e2d5;
+      border-bottom:1px solid rgba(194,170,124,.22);
+    }
+
+    .manifesto-inner{
+      width:min(1100px,100%);
+      margin:auto;
+      display:grid;
+      grid-template-columns:minmax(0,380px) minmax(0,1fr);
+      align-items:center;
+      gap:clamp(45px,7vw,100px);
+    }
+
+    .manifesto-photo{
+      display:block;
+      width:100%;
+      max-width:380px;
+      margin:auto;
+    }
+
+    .manifesto-photo img{
+      width:100%;
+      height:auto;
+      max-height:560px;
+      object-fit:cover;
+      display:block;
+      border:1px solid rgba(194,170,124,.45);
+      box-shadow:0 24px 55px rgba(0,0,0,.5);
+      transition:transform .35s ease;
+    }
+
+    .manifesto-photo:hover img{
+      transform:translateY(-5px);
+    }
+
+    .manifesto-photo:focus-visible{
+      outline:2px solid #c2aa7c;
+      outline-offset:7px;
+    }
+
+    .manifesto-label{
+      display:block;
+      color:#c2aa7c;
+      font-size:.78rem;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      font-weight:600;
+      margin-bottom:22px;
+    }
+
+    .manifesto-copy h2{
+      color:#f2ead9;
+      font-size:clamp(2.9rem,5.5vw,5rem);
+      font-weight:600;
+      line-height:1.0;
+      letter-spacing:-1px;
+      margin:0 0 28px;
+    }
+
+    .manifesto-rule{
+      width:65px;
+      height:2px;
+      background:var(--red);
+      margin-bottom:30px;
+    }
+
+    .manifesto-boom{
+      font-family:"Cormorant Garamond",Georgia,serif;
+      font-size:clamp(1.55rem,2.5vw,2.1rem);
+      line-height:1.42;
+      color:#e9e2d5;
+      margin-bottom:20px;
+    }
+
+    .manifesto-boom strong{
+      color:#fff;
+      font-weight:700;
+    }
+
+    .manifesto-action{margin:34px 0 30px}
+
+    .manifesto-filter{
+      max-width:560px;
+      font-size:1.02rem;
+      line-height:1.8;
+      color:#aaa69d;
+      border-top:1px solid rgba(194,170,124,.25);
+      padding-top:24px;
+    }
+
+    @media (max-width:820px){
+      .manifesto-inner{grid-template-columns:1fr}
+      .manifesto-photo{max-width:420px}
+      .manifesto-copy{text-align:center}
+      .manifesto-rule{margin-left:auto;margin-right:auto}
+      .manifesto-filter{margin:0 auto}
+    }
+
     /* NUOVA PUBBLICAZIONE */
 
     .new-book-showcase{
@@ -789,6 +897,51 @@
 </header>
 
 <main>
+
+  <!-- MANIFESTO — SCHEDA INIZIALE -->
+
+  <section class="manifesto-hero" aria-labelledby="manifesto-title">
+
+    <div class="manifesto-inner">
+
+      <a href="farsi-spazio-parlando.html" class="manifesto-photo">
+        <img
+          src="io.jpg"
+          alt="Giuseppe Lo Iacono"
+          decoding="async">
+      </a>
+
+      <div class="manifesto-copy">
+
+        <span class="manifesto-label">
+          Il manifesto
+        </span>
+
+        <h2 id="manifesto-title">FARSI SPAZIO, PARLANDO</h2>
+
+        <div class="manifesto-rule"></div>
+
+        <p class="manifesto-boom">
+          Non sono diventato un autore per sfondare il mercato. Sono diventato un autore perché il sistema cercava di nascondere la mia voce.
+        </p>
+
+        <p class="manifesto-boom">
+          In questa società famoso ci diventi in due modi soli: pagando, o morendo. <strong>Io ho scelto la terza strada: parlare.</strong>
+        </p>
+
+        <div class="manifesto-action">
+          <a class="btn" href="farsi-spazio-parlando.html">LEGGI IL MANIFESTO</a>
+        </div>
+
+        <p class="manifesto-filter">
+          Qui capisci subito come la penso. Se ti va bene, resta. Se non ti va bene, la porta è quella.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
 
   <!-- VIGLIACCHERIA, UN DONO ITALIANO -->
 
