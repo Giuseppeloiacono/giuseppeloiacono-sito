@@ -11,17 +11,17 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#efe7db;color:#222;line-height:1.8}
+body{font-family:Arial,Helvetica,sans-serif;background:#101014;color:#ece9e2;line-height:1.8}
 a{text-decoration:none;color:inherit}
 
 .page{max-width:1150px;margin:auto;padding:38px 22px 80px}
-.back{display:inline-block;margin-bottom:38px;color:#8b1e24;font-weight:bold}
+.back{display:inline-block;margin-bottom:38px;color:#d4af37;font-weight:bold}
 
-.hero,.featured,.section,.article,.quote{
-background:#fffaf3;
-border:1px solid rgba(0,0,0,.10);
+.hero,.featured,.section,.article,.quote,.cathead{
+background:#17171d;
+border:1px solid rgba(212,175,55,.28);
 border-radius:28px;
-box-shadow:0 16px 38px rgba(0,0,0,.07);
+box-shadow:0 16px 38px rgba(0,0,0,.45);
 }
 
 .hero{
@@ -31,7 +31,7 @@ margin-bottom:42px;
 }
 
 .label,.meta{
-color:#8b1e24;
+color:#d4af37;
 font-size:.82rem;
 font-weight:800;
 text-transform:uppercase;
@@ -41,7 +41,7 @@ margin-bottom:14px;
 
 h1,h2,h3{
 font-family:"Cormorant Garamond",Georgia,serif;
-color:#222;
+color:#f5f1e6;
 line-height:1.08;
 }
 
@@ -49,7 +49,7 @@ h1{font-size:clamp(3rem,7vw,5.7rem);margin-bottom:22px}
 h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:18px}
 h3{font-size:1.55rem;margin-bottom:14px}
 
-p{color:#5d5a55;font-size:1.06rem;margin-bottom:18px}
+p{color:#b9b5aa;font-size:1.06rem;margin-bottom:18px}
 
 .featured{
 display:grid;
@@ -66,25 +66,35 @@ border-radius:22px;
 background:url("io.jpg");
 background-size:cover;
 background-position:center;
-box-shadow:0 14px 35px rgba(0,0,0,.18);
+box-shadow:0 14px 35px rgba(0,0,0,.5);
 }
 
 .button{
 display:inline-block;
-background:#8b1e24;
-color:#fffaf3;
+background:#d4af37;
+color:#101014;
 padding:14px 28px;
 border-radius:999px;
 font-weight:bold;
 margin-top:8px;
 }
 
-.button:hover{background:#6f171c}
+.button:hover{background:#e3b341}
 
 .section{
 padding:40px;
 margin-bottom:42px;
 }
+
+.cathead{
+padding:34px 40px;
+margin:54px 0 26px;
+border-left:6px solid #d4af37;
+}
+
+.cathead h2{margin-bottom:8px}
+.cathead p{margin-bottom:0}
+.catcount{color:#d4af37;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
 
 .articles{
 display:grid;
@@ -99,7 +109,8 @@ transition:.25s;
 
 .article:hover{
 transform:translateY(-4px);
-box-shadow:0 20px 45px rgba(0,0,0,.10);
+border-color:#d4af37;
+box-shadow:0 20px 45px rgba(0,0,0,.55);
 }
 
 .quote{
@@ -112,22 +123,22 @@ margin-top:42px;
 font-family:"Cormorant Garamond",Georgia,serif;
 font-size:clamp(1.6rem,4vw,2.6rem);
 line-height:1.25;
-color:#222;
+color:#f5f1e6;
 }
 
-.quote span{color:#8b1e24;font-weight:bold}
+.quote span{color:#d4af37;font-weight:bold}
 
 footer{
 text-align:center;
-background:#eee6dc;
-color:#555;
+background:#0b0b0e;
+color:#8f8b81;
 padding:30px;
 }
 
 @media(max-width:900px){
 .featured{grid-template-columns:1fr}
 .articles{grid-template-columns:1fr}
-.hero,.featured,.section,.quote{padding:30px 24px}
+.hero,.featured,.section,.quote,.cathead{padding:30px 24px}
 .visual-box{min-height:260px}
 }
 </style>
@@ -246,41 +257,36 @@ padding:30px;
   </p>
 </section>
 
-<section>
-  <div class="label">Articoli</div>
-  <h2>Ultime riflessioni</h2>
+<div class="cathead">
+  <div class="catcount">Il manifesto · 1 articolo</div>
+  <h2>Il Manifesto</h2>
+  <p>Perché scrivo e perché non intendo tacere.</p>
+</div>
 
-  <div class="articles">
-
-    <article class="article">
-      <div class="meta">Società e istituzioni</div>
-      <h3>Aspettare che cambi qualcun altro</h3>
-      <p>C'è sempre qualcun altro che dovrebbe cominciare: una riflessione di Giuseppe Lo Iacono sulla responsabilità che deleghiamo e sul prezzo di restare fermi.</p>
-      <a class="button" href="aspettare-che-cambi-qualcun-altro.html">Leggi l'articolo</a>
-    </article>
-
-
-    <article class="article">
-      <div class="meta">Libri</div>
-      <h3>Il desiderio che ti hanno insegnato</h3>
-      <p>Molto di ciò che desideri non l'hai scelto tu: te l'hanno insegnato. Un approfondimento su La Teoria del Desiderio di Giuseppe Lo Iacono.</p>
-      <a class="button" href="il-desiderio-che-ti-hanno-insegnato.html">Leggi l'articolo</a>
-    </article>
-
-
-    <article class="article">
-      <div class="meta">Società e istituzioni</div>
-      <h3>Chi tace ha già scelto</h3>
-      <p>Il silenzio non è neutro: è una scelta, e pesa come una parola. Una riflessione di Giuseppe Lo Iacono su paura, responsabilità e voce.</p>
-      <a class="button" href="chi-tace-ha-gia-scelto.html">Leggi l'articolo</a>
-    </article>
-
+<div class="articles">
 
     <article class="article">
       <div class="meta">Manifesto</div>
       <h3>Farsi spazio, parlando</h3>
       <p>Non sono diventato un autore per sfondare il mercato: sono diventato un autore perché il sistema cercava di nascondere la mia voce. Il manifesto di Giuseppe Lo Iacono.</p>
       <a class="button" href="farsi-spazio-parlando.html">Leggi l'articolo</a>
+    </article>
+
+</div>
+
+<div class="cathead">
+  <div class="catcount">Libri · 5 articoli</div>
+  <h2>Libri</h2>
+  <p>Approfondimenti e uscite dei libri di Giuseppe Lo Iacono: cosa raccontano e perché sono stati scritti.</p>
+</div>
+
+<div class="articles">
+
+    <article class="article">
+      <div class="meta">Libri</div>
+      <h3>Il desiderio che ti hanno insegnato</h3>
+      <p>Molto di ciò che desideri non l'hai scelto tu: te l'hanno insegnato. Un approfondimento su La Teoria del Desiderio di Giuseppe Lo Iacono.</p>
+      <a class="button" href="il-desiderio-che-ti-hanno-insegnato.html">Leggi l'articolo</a>
     </article>
 
     <article class="article">
@@ -290,23 +296,12 @@ padding:30px;
       <a class="button" href="quando-il-virtuale-diventa-una-prigione.html">Leggi l'articolo</a>
     </article>
 
-
-
-    <article class="article">
-      <div class="meta">Società e istituzioni</div>
-      <h3>La comodità che ci rende schiavi</h3>
-      <p>Nessuno ci ha tolto la libertà con la forza: ce la siamo venduta a rate, in cambio di un po' di comodità. Una riflessione su delega e responsabilità.</p>
-      <a class="button" href="la-comodita-che-ci-rende-schiavi.html">Leggi l'articolo</a>
-    </article>
-
-
     <article class="article">
       <div class="meta">Libri</div>
       <h3>Chi decide cosa è vero?</h3>
       <p>Chi sceglie i fatti, li ordina e li racconta decide cosa crederemo vero. Un approfondimento su Il Tuttologo Narrante, il primo libro di Giuseppe Lo Iacono.</p>
       <a class="button" href="chi-decide-cosa-e-vero.html">Leggi l'articolo</a>
     </article>
-
 
     <article class="article">
       <div class="meta">Libri</div>
@@ -322,46 +317,42 @@ padding:30px;
       <a class="button" href="uscita-il-cuore-di-echo.html">Leggi l'articolo</a>
     </article>
 
+</div>
+
+<div class="cathead">
+  <div class="catcount">Società e istituzioni · 6 articoli</div>
+  <h2>Società e istituzioni</h2>
+  <p>Il sistema visto da dentro: delega, silenzio, procedure e responsabilità.</p>
+</div>
+
+<div class="articles">
+
+    <article class="article">
+      <div class="meta">Società e istituzioni</div>
+      <h3>Aspettare che cambi qualcun altro</h3>
+      <p>C'è sempre qualcun altro che dovrebbe cominciare: una riflessione di Giuseppe Lo Iacono sulla responsabilità che deleghiamo e sul prezzo di restare fermi.</p>
+      <a class="button" href="aspettare-che-cambi-qualcun-altro.html">Leggi l'articolo</a>
+    </article>
+
+    <article class="article">
+      <div class="meta">Società e istituzioni</div>
+      <h3>Chi tace ha già scelto</h3>
+      <p>Il silenzio non è neutro: è una scelta, e pesa come una parola. Una riflessione di Giuseppe Lo Iacono su paura, responsabilità e voce.</p>
+      <a class="button" href="chi-tace-ha-gia-scelto.html">Leggi l'articolo</a>
+    </article>
+
+    <article class="article">
+      <div class="meta">Società e istituzioni</div>
+      <h3>La comodità che ci rende schiavi</h3>
+      <p>Nessuno ci ha tolto la libertà con la forza: ce la siamo venduta a rate, in cambio di un po' di comodità. Una riflessione su delega e responsabilità.</p>
+      <a class="button" href="la-comodita-che-ci-rende-schiavi.html">Leggi l'articolo</a>
+    </article>
+
     <article class="article">
       <div class="meta">Società e istituzioni</div>
       <h3>La società che non guarda</h3>
       <p>Il problema non è che non sappiamo. Il problema è che abbiamo imparato a non guardare. Una riflessione sulla delega e sulla responsabilità.</p>
       <a class="button" href="la-societa-che-non-guarda.html">Leggi l'articolo</a>
-    </article>
-
-    <article class="article">
-      <div class="meta">Riflessioni sulla natura umana</div>
-      <h3>Perché insultiamo invece di rispondere?</h3>
-      <p>Perché una semplice domanda può generare rabbia, conflitto e divisione?</p>
-      <a class="button" href="perche-insultiamo-invece-di-rispondere.html">Leggi l'articolo</a>
-    </article>
-
-    <article class="article">
-      <div class="meta">Riflessioni sulla natura umana</div>
-      <h3>Perché le persone difendono idee che non comprendono?</h3>
-      <p>Una riflessione sul bisogno di appartenenza, sulle convinzioni e sulla difficoltà di mettere in discussione ciò che consideriamo vero.</p>
-      <a class="button" href="perche-le-persone-difendono-idee-che-non-comprendono.html">Leggi l'articolo</a>
-    </article>
-
-    <article class="article">
-      <div class="meta">Riflessioni sulla natura umana</div>
-      <h3>La paura di essere invisibili</h3>
-      <p>Una riflessione sul bisogno di essere visti, riconosciuti e ricordati.</p>
-      <a class="button" href="la-paura-di-essere-invisibili.html">Leggi l'articolo</a>
-    </article>
-
-    <article class="article">
-      <div class="meta">Vita e società</div>
-      <h3>Cosa ho imparato da 25 anni di volontariato</h3>
-      <p>Dopo anni a contatto con emergenze, ospedali e fragilità sociali, alcune domande non ti abbandonano più.</p>
-      <a class="button" href="venticinque-anni-volontariato.html">Leggi l'articolo</a>
-    </article>
-
-    <article class="article">
-      <div class="meta">Libertà personale</div>
-      <h3>Cos'è il risveglio interiore?</h3>
-      <p>Il risveglio non è un evento improvviso, ma un processo lento in cui inizi a osservare te stesso con più sincerità.</p>
-      <a class="button" href="risveglio-interiore.html">Leggi l'articolo</a>
     </article>
 
     <article class="article">
@@ -372,49 +363,113 @@ padding:30px;
     </article>
 
     <article class="article">
-      <div class="meta">Riflessioni sulla natura umana</div>
+      <div class="meta">Società e istituzioni</div>
+      <h3>Quando le procedure diventano più importanti delle persone</h3>
+      <p>Cosa accade quando regolamenti, procedure e documenti finiscono per allontanarsi dalle persone che dovrebbero aiutare?</p>
+      <a class="button" href="procedure-piu-importanti-delle-persone.html">Leggi l'articolo</a>
+    </article>
+
+</div>
+
+<div class="cathead">
+  <div class="catcount">Natura umana e desiderio · 5 articoli</div>
+  <h2>Natura umana e desiderio</h2>
+  <p>Come pensiamo, cosa desideriamo, perché reagiamo: l'uomo sotto la superficie.</p>
+</div>
+
+<div class="articles">
+
+    <article class="article">
+      <div class="meta">Natura umana e desiderio</div>
+      <h3>Perché le persone difendono idee che non comprendono?</h3>
+      <p>Una riflessione sul bisogno di appartenenza, sulle convinzioni e sulla difficoltà di mettere in discussione ciò che consideriamo vero.</p>
+      <a class="button" href="perche-le-persone-difendono-idee-che-non-comprendono.html">Leggi l'articolo</a>
+    </article>
+
+    <article class="article">
+      <div class="meta">Natura umana e desiderio</div>
+      <h3>Perché insultiamo invece di rispondere?</h3>
+      <p>Perché una semplice domanda può generare rabbia, conflitto e divisione?</p>
+      <a class="button" href="perche-insultiamo-invece-di-rispondere.html">Leggi l'articolo</a>
+    </article>
+
+    <article class="article">
+      <div class="meta">Natura umana e desiderio</div>
+      <h3>La paura di essere invisibili</h3>
+      <p>Una riflessione sul bisogno di essere visti, riconosciuti e ricordati.</p>
+      <a class="button" href="la-paura-di-essere-invisibili.html">Leggi l'articolo</a>
+    </article>
+
+    <article class="article">
+      <div class="meta">Natura umana e desiderio</div>
       <h3>Nessun animale inventa una guerra per un'opinione</h3>
       <p>Gli animali combattono per sopravvivere. L'uomo spesso combatte per idee che non ha mai avuto il coraggio di comprendere.</p>
       <a class="button" href="uomo-idee-e-guerre.html">Leggi l'articolo</a>
     </article>
 
     <article class="article">
-      <div class="meta">Tecnologia</div>
+      <div class="meta">Natura umana e desiderio</div>
+      <h3>Il desiderio è davvero libero?</h3>
+      <p>Quanto scegliamo davvero ciò che desideriamo?</p>
+      <a class="button" href="il-desiderio-e-davvero-libero.html">Leggi l'articolo</a>
+    </article>
+
+</div>
+
+<div class="cathead">
+  <div class="catcount">Vita vera e volontariato · 3 articoli</div>
+  <h2>Vita vera e volontariato</h2>
+  <p>Venticinque anni tra emergenze, ospedali e persone che la società non vede.</p>
+</div>
+
+<div class="articles">
+
+    <article class="article">
+      <div class="meta">Vita vera e volontariato</div>
+      <h3>Cosa ho imparato da 25 anni di volontariato</h3>
+      <p>Dopo anni a contatto con emergenze, ospedali e fragilità sociali, alcune domande non ti abbandonano più.</p>
+      <a class="button" href="venticinque-anni-volontariato.html">Leggi l'articolo</a>
+    </article>
+
+    <article class="article">
+      <div class="meta">Vita vera e volontariato</div>
+      <h3>Le cose che ho visto in 25 anni di volontariato che non dimenticherò mai</h3>
+      <p>Alcune immagini e alcune storie continuano ad accompagnarmi ancora oggi.</p>
+      <a class="button" href="venticinque-anni-che-non-dimentico.html">Leggi l'articolo</a>
+    </article>
+
+    <article class="article">
+      <div class="meta">Vita vera e volontariato</div>
+      <h3>Le persone che la società non vede</h3>
+      <p>Senzatetto, famiglie operaie, anziani soli e fragilità quotidiane: storie che spesso restano fuori dal racconto pubblico.</p>
+      <a class="button" href="persone-che-la-societa-non-vede.html">Leggi l'articolo</a>
+    </article>
+
+</div>
+
+<div class="cathead">
+  <div class="catcount">Tecnologia e risveglio · 2 articoli</div>
+  <h2>Tecnologia e risveglio</h2>
+  <p>Algoritmi, attenzione e la strada per tornare a guardare con i propri occhi.</p>
+</div>
+
+<div class="articles">
+
+    <article class="article">
+      <div class="meta">Tecnologia e risveglio</div>
       <h3>Tecnologia e libertà mentale</h3>
       <p>Viviamo immersi in notifiche, algoritmi e contenuti. Quanto controllo abbiamo davvero sulla nostra attenzione?</p>
       <a class="button" href="tecnologia-liberta-mentale.html">Leggi l'articolo</a>
     </article>
 
     <article class="article">
-      <div class="meta">Desiderio e dinamiche umane</div>
-      <h3>Il desiderio è davvero libero?</h3>
-      <p>Quanto scegliamo davvero ciò che desideriamo?</p>
-      <a class="button" href="il-desiderio-e-davvero-libero.html">Leggi l'articolo</a>
+      <div class="meta">Tecnologia e risveglio</div>
+      <h3>Cos'è il risveglio interiore?</h3>
+      <p>Il risveglio non è un evento improvviso, ma un processo lento in cui inizi a osservare te stesso con più sincerità.</p>
+      <a class="button" href="risveglio-interiore.html">Leggi l'articolo</a>
     </article>
 
-    <article class="article">
-      <div class="meta">Società e realtà</div>
-      <h3>Quando le procedure diventano più importanti delle persone</h3>
-      <p>Cosa accade quando regolamenti, procedure e documenti finiscono per allontanarsi dalle persone che dovrebbero aiutare?</p>
-      <a class="button" href="procedure-piu-importanti-delle-persone.html">Leggi l'articolo</a>
-    </article>
-
-    <article class="article">
-      <div class="meta">Vita e società</div>
-      <h3>Le persone che la società non vede</h3>
-      <p>Senzatetto, famiglie operaie, anziani soli e fragilità quotidiane: storie che spesso restano fuori dal racconto pubblico.</p>
-      <a class="button" href="persone-che-la-societa-non-vede.html">Leggi l'articolo</a>
-    </article>
-
-    <article class="article">
-      <div class="meta">Volontariato e realtà sociale</div>
-      <h3>Le cose che ho visto in 25 anni di volontariato che non dimenticherò mai</h3>
-      <p>Alcune immagini e alcune storie continuano ad accompagnarmi ancora oggi.</p>
-      <a class="button" href="venticinque-anni-che-non-dimentico.html">Leggi l'articolo</a>
-    </article>
-
-  </div>
-</section>
+</div>
 
 <section class="quote">
   <p>Vuoi ricevere aggiornamenti, fare una domanda o condividere una riflessione?</p>
@@ -436,4 +491,3 @@ padding:30px;
 
 </body>
 </html>
-
