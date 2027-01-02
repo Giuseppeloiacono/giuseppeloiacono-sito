@@ -15,58 +15,371 @@
   <title>Books by Giuseppe Lo Iacono | English Library</title>
   <meta name="description" content="English books by Giuseppe Lo Iacono: novels and essays on consciousness, desire, society and the human condition, with covers and purchase links.">
   <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{font-family:Arial,Helvetica,sans-serif;background:#101014;color:#eee;line-height:1.75}
-    a{text-decoration:none;color:inherit}
-    img{width:100%;display:block}
-    :root{
-      --bg:#101014;
-      --paper:#17171d;
-      --white:#ffffff;
-      --text:#eeeeee;
-      --muted:#c9c9c9;
-      --line:rgba(0,0,0,.10);
-      --red:#d4af37;
-      --red-dark:#e3b341;
-    }
-    .back-link{display:inline-block;margin-bottom:26px;color:var(--red);font-weight:700}
-    .hero{padding:10px 0 40px}
-    .tag{color:var(--red);text-transform:uppercase;letter-spacing:3px;margin-bottom:10px;font-size:.82rem;font-weight:800}
-    h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(3.4rem,9vw,7rem);line-height:.9;letter-spacing:-2px;color:var(--text);margin-bottom:26px}
-    .hero p{max-width:850px;color:var(--muted);font-size:1.22rem}
-    .btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:bold;margin:6px 8px 6px 0;transition:transform .25s ease,background .25s ease}
-    .btn:hover{transform:translateY(-2px);background:var(--red-dark)}
-    .btn.outline{background:transparent;border:1px solid var(--red);color:var(--red)}
-    main{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:70px 0}
-    section{margin-bottom:90px}
-    .section-title{margin-bottom:30px}
-    .section-title span{color:var(--red);text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:800}
-    h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.2rem,5vw,3.6rem);color:var(--text);line-height:1.1;margin-top:8px}
-    h3{color:var(--text);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;line-height:1.1;margin-bottom:12px}
-    p{color:var(--muted)}
-    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:42px}
-    .featured{display:grid;grid-template-columns:360px 1fr;gap:44px;align-items:center}
-    .featured img{border-radius:12px;border:1px solid var(--line);box-shadow:0 22px 55px rgba(0,0,0,.18)}
-    .label{display:inline-block;color:var(--red);background:#fff;border:1px solid rgba(139,30,36,.16);border-radius:999px;padding:7px 14px;font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;margin-bottom:18px}
-    .quote{font-style:italic;color:var(--text);border-left:3px solid var(--red);padding-left:18px;margin:22px 0}
-    .books{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-    .book{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-    .book:hover{transform:translateY(-5px);border-color:rgba(139,30,36,.35);box-shadow:0 18px 35px rgba(0,0,0,.08)}
-    .book img{aspect-ratio:2/3;object-fit:cover;background:#0b0b0e}
-    .book-content{padding:24px}
-    .book-number{display:block;font-size:.8rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
-    .book-content p{margin-bottom:16px}
-    .book-content a{color:var(--red);font-weight:bold}
-    .note{max-width:850px;font-size:1.1rem;margin-bottom:32px}
-    .closing{text-align:center;margin-top:10px}
-    .closing .quote{border-left:none;padding-left:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;line-height:1.35;color:var(--text);margin-bottom:18px}
-    .closing a{color:var(--red);font-weight:bold}
-    footer{text-align:center;background:#0b0b0e;color:#555;padding:30px}
-    footer p{color:#555}
-    @media(max-width:900px){.books{grid-template-columns:1fr}.featured{grid-template-columns:1fr}.panel{padding:32px 24px}}
-    @media(max-width:600px){main{width:min(100% - 28px,1120px);padding:40px 0}.hero{padding:6px 0 28px}}
-  </style>
+:root{
+  --bg:#101014;
+  --paper:#17171d;
+  --text:#f5f0e1;
+  --muted:#c9c9c9;
+  --red:#d4af37;
+  --red-dark:#e3b341;
+  --gold:#d4af37;
+  --line:rgba(212,175,55,.28);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+}
+
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+a:focus-visible{
+  outline:3px solid var(--red);
+  outline-offset:5px;
+}
+
+h1,h2,h3{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:600;
+  line-height:1.08;
+}
+
+.container{
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
+}
+
+.back{
+  display:inline-block;
+  padding:30px 0 0;
+  color:var(--red);
+  font-weight:700;
+  font-size:.95rem;
+}
+
+.back:hover{text-decoration:underline}
+
+/* INTRODUZIONE */
+
+.intro{
+  padding:100px 20px 115px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.intro::after{
+  content:"OPERE";
+  position:absolute;
+  left:50%;
+  bottom:-45px;
+  transform:translateX(-50%);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(7rem,20vw,18rem);
+  color:rgba(139,30,36,.045);
+  pointer-events:none;
+}
+
+.eyebrow{
+  display:block;
+  color:var(--red);
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.intro h1{
+  max-width:900px;
+  margin:22px auto 26px;
+  font-size:clamp(3.8rem,8vw,7rem);
+  letter-spacing:-1.5px;
+}
+
+.intro p{
+  max-width:720px;
+  margin:auto;
+  color:var(--muted);
+  font-size:1.2rem;
+}
+
+.rule{
+  width:75px;
+  height:1px;
+  background:var(--gold);
+  margin:38px auto 0;
+}
+
+/* ARCHIVIO */
+
+.archive{
+  padding:70px 0;
+  background:#181513;
+  color:#f5f0e1;
+}
+
+.archive-inner{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:65px;
+}
+
+.archive-image{
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 25px 65px rgba(0,0,0,.38);
+}
+
+.archive-image img{width:100%}
+
+.archive .eyebrow{color:#d8b56d}
+
+.archive h2{
+  font-size:clamp(3rem,5vw,5rem);
+  margin:18px 0 24px;
+  color:#f5f0e1;
+}
+
+.archive p{
+  color:#d1c5b7;
+  margin-bottom:30px;
+  font-size:1.06rem;
+}
+
+.link-light{
+  display:inline-block;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--gold);
+  color:#f4d89d;
+  font-weight:700;
+}
+
+.link-light:hover{color:#fff}
+
+/* SEZIONE OPERE */
+
+.collection{
+  padding:105px 0 30px;
+}
+
+.collection-head{
+  text-align:center;
+  margin-bottom:80px;
+}
+
+.collection-head h2{
+  font-size:clamp(3rem,6vw,5rem);
+  margin:15px 0 20px;
+}
+
+.collection-head p{
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+}
+
+.book{
+  display:grid;
+  grid-template-columns:minmax(240px,390px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(45px,8vw,120px);
+  padding:70px 0;
+  border-top:1px solid var(--line);
+}
+
+.book.reverse{
+  grid-template-columns:minmax(0,1fr) minmax(240px,390px);
+}
+
+.book.reverse .book-cover{order:2}
+.book.reverse .book-copy{order:1}
+
+.book-cover{
+  width:100%;
+  max-width:390px;
+  margin:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.book-cover img{
+  width:auto;
+  max-width:100%;
+  max-height:510px;
+  object-fit:contain;
+  box-shadow:14px 22px 35px rgba(43,29,20,.20);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+
+.book-cover a:hover img{
+  transform:translateY(-7px);
+  box-shadow:18px 28px 45px rgba(43,29,20,.25);
+}
+
+.book-number{
+  display:block;
+  color:var(--red);
+  font-size:.82rem;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.book-copy h3{
+  font-size:clamp(3rem,5vw,4.7rem);
+  margin-bottom:24px;
+}
+
+.book-copy p{
+  max-width:510px;
+  font-size:1.16rem;
+  color:var(--muted);
+  margin-bottom:32px;
+}
+
+.book-link{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--red);
+  color:var(--red);
+  font-weight:800;
+  transition:.25s;
+}
+
+.book-link:hover{
+  color:var(--red-dark);
+  gap:20px;
+}
+
+/* VIGLIACCHERIA */
+
+.book.featured .book-number{
+  color:#d4af37;
+}
+
+.book.featured .book-link{
+  color:#d4af37;
+  border-bottom-color:#d4af37;
+}
+
+.book.featured .book-link:hover{
+  color:#594526;
+}
+
+/* CHIUSURA */
+
+.closing{
+  text-align:center;
+  padding:0 20px 105px;
+}
+
+.closing p{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1.4;
+  max-width:760px;
+  margin:auto;
+  font-style:italic;
+}
+
+.closing a{
+  display:inline-block;
+  margin-top:30px;
+  color:var(--red);
+  font-weight:700;
+  border-bottom:1px solid var(--red);
+}
+
+footer{
+  text-align:center;
+  padding:30px 20px;
+  border-top:1px solid var(--line);
+  color:#776c61;
+  font-size:.9rem;
+}
+
+/* TABLET */
+
+@media(max-width:850px){
+  .archive-inner{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .archive-image{max-width:650px;margin:auto}
+
+  .archive-copy{text-align:center}
+
+  .book,.book.reverse{
+    grid-template-columns:minmax(180px,280px) 1fr;
+    gap:35px;
+  }
+
+  .book.reverse .book-cover{order:0}
+  .book.reverse .book-copy{order:0}
+
+  .book-copy h3{
+    font-size:clamp(2.5rem,5vw,3.6rem)
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+  .container{width:min(100% - 34px,1160px)}
+  .intro{padding:75px 15px 85px}
+  .intro h1{font-size:clamp(3.3rem,13vw,5rem)}
+  .intro p{font-size:1.08rem}
+
+  .archive{padding:55px 0}
+  .archive h2{font-size:3.2rem}
+
+  .collection{padding-top:75px}
+  .collection-head{margin-bottom:40px}
+
+  .book,.book.reverse{
+    display:flex;
+    flex-direction:column;
+    gap:35px;
+    padding:60px 0;
+    text-align:center;
+  }
+
+  .book.reverse .book-cover{order:0}
+  .book.reverse .book-copy{order:1}
+
+  .book-cover{max-width:270px}
+
+  .book-cover img{max-height:390px}
+
+  .book-copy h3{
+    font-size:clamp(2.8rem,10vw,3.8rem);
+  }
+
+  .book-copy p{font-size:1.06rem}
+
+  .book-link{justify-content:center}
+
+  .closing{padding-bottom:75px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .book-cover img,.book-link{transition:none}
+  .book-cover a:hover img{transform:none}
+}
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -145,207 +458,228 @@
 <link rel="alternate" hreflang="x-default" href="https://giuseppeloiacono.github.io/giuseppeloiacono-sito/library.html">
 </head>
 <body>
-<main>
-<a class="back-link" href="index.html">← Back to the site</a>
-<div class="hero">
-<div class="tag">English Library</div>
-<h1>Books by Giuseppe Lo Iacono</h1>
-<p>A collection of works that cross consciousness, freedom, desire, technology, inner transformation and society.</p>
+
+<div class="container">
+  <a class="back" href="index.html">← Back to the site</a>
 </div>
 
-<section id="collezione" class="panel">
-<div class="section-title">
-<span>Digital collection</span>
-<h2>The Observer Collection</h2>
-</div>
-<div class="featured">
-<div>
-<img src="observer-collection.png.png" alt="The Observer Collection" decoding="async" loading="lazy">
-</div>
-<div>
-<div class="label">English PDF bundle</div>
-<h3>Three books. One journey.</h3>
-<p>
+<main>
+
+  <header class="intro">
+    <span class="eyebrow">English Library</span>
+    <h1>Books by<br>Giuseppe Lo Iacono</h1>
+    <p>A collection of works that cross consciousness, freedom, desire, technology, inner transformation and society.</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="archive" aria-labelledby="collection-title">
+    <div class="container archive-inner">
+
+      <div class="archive-image">
+        <a href="observer-collection.html">
+          <img src="observer-collection.png.png" alt="The Observer Collection" loading="lazy" decoding="async">
+        </a>
+      </div>
+
+      <div class="archive-copy">
+        <span class="eyebrow">Digital collection · English PDF bundle</span>
+        <h2 id="collection-title">The Observer Collection</h2>
+        <p><strong>Three books. One journey.</strong></p>
+        <p>
 A digital collection made up of three connected works:
 <strong>Tomorrow Never Comes</strong>, <strong>The Invisible Map</strong>, and <strong>Who Observes Whom</strong>.
 </p>
-<p>
+        <p>
 Three journeys devoted to time, perception, and awareness. A collection created
 for those who wish to explore the mind, the way we observe reality, and the questions we often postpone.
 </p>
-<p class="quote">Time · Perception · Awareness</p>
-<a class="btn" href="observer-collection.html">Discover the collection</a>
-</div>
-</div>
-</section>
+        <p>Time · Perception · Awareness</p>
+        <a class="link-light" href="observer-collection.html">
+          Discover the collection →
+        </a>
+      </div>
 
-<section id="books">
-<div class="section-title">
-<span>The Books</span>
-<h2>Stories, ideas, perspectives.</h2>
-</div>
-<p class="note">
-Every book opens a different road. Every reading leaves a question to carry with you.
-</p>
-<div class="books">
-  <article class="book">
-  <a href="cowardice-an-italian-gift.html">
-    <img src="cowardice-an-italian-gift-cover.jpg" alt="Cowardice, An Italian Gift" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">01 / BOOKS · NEW</span>
-    <h3>Cowardice, An Italian Gift</h3>
+    </div>
+  </section>
+
+  <section class="collection" aria-labelledby="books-title">
+    <div class="container">
+
+      <div class="collection-head">
+        <span class="eyebrow">The Books</span>
+        <h2 id="books-title">Stories, ideas, perspectives.</h2>
+        <p>
+          Every book opens a different road.
+          Every reading leaves a question to carry with you.
+        </p>
+      </div>
+
+      <article class="book featured">
+        <div class="book-cover">
+          <a href="cowardice-an-italian-gift.html">
+            <img src="cowardice-an-italian-gift-cover.jpg" alt="Cowardice, An Italian Gift" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">01 / BOOKS · NEW</span>
+          <h3>Cowardice, An Italian Gift</h3>
+          <p>Cowardice is not fear. It is the choice to remain silent when speaking out could cost something. An inquiry into the contradictions of Italian society, the relationship between power and citizens, and the responsibility of those who choose to look the other way.</p>
+          <a class="book-link" href="cowardice-an-italian-gift.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book reverse">
+        <div class="book-cover">
+          <a href="the-know-it-all-narrator.html">
+            <img src="the-know-it-all-narrator-cover.jpg" alt="The Know-It-All Narrator" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">02 / BOOKS</span>
+          <h3>The Know-It-All Narrator</h3>
+          <p>The English edition of his first book (2021). A testimony on truth, power and the official narrative: who decides what is true?</p>
+          <a class="book-link" href="the-know-it-all-narrator.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover">
+          <a href="the-heart-of-echo.html">
+            <img src="the-heart-of-echo-cover.jpg" alt="The Heart of ECHO" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">03 / BOOKS</span>
+          <h3>The Heart of ECHO</h3>
+          <p>Social criticism told as a novel. Nora Vassalli works for ECHO, the system that observes the world — until one day the world stops seeing her.</p>
+          <a class="book-link" href="the-heart-of-echo.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book reverse">
+        <div class="book-cover">
+          <a href="the-kingdom-of-virtual-darkness.html">
+            <img src="the-kingdom-of-virtual-darkness-cover.jpg" alt="The Kingdom of Virtual Darkness" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">04 / BOOKS</span>
+          <h3>The Kingdom of Virtual Darkness</h3>
+          <p>Social criticism told as a novel. The artificial intelligence Oraculum watches every breath — and the dominant families rule from the shadow.</p>
+          <a class="book-link" href="the-kingdom-of-virtual-darkness.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover">
+          <a href="the-adventure-of-the-particles.html">
+            <img src="24-the-adventure-of-the-particles.jpg" alt="The Adventure of the Particles" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">05 / BOOKS</span>
+          <h3>The Adventure of the Particles</h3>
+          <p>The most incredible journey into the world of particles: quantum physics for children aged 6 and up.</p>
+          <a class="book-link" href="the-adventure-of-the-particles.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book reverse">
+        <div class="book-cover">
+          <a href="you-are-the-cure.html">
+            <img src="22-you-are-the-cure.jpg" alt="You Are the Cure" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">06 / BOOKS</span>
+          <h3>You Are the Cure</h3>
+          <p>How to free yourself from the system, listen to your body, and return to your true life.</p>
+          <a class="book-link" href="you-are-the-cure.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover">
+          <a href="the-liberation-of-the-soul.html">
+            <img src="23-the-liberation-of-the-soul.jpg" alt="The Liberation of the Soul" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">07 / BOOKS</span>
+          <h3>The Liberation of the Soul</h3>
+          <p>A personal way out of the system: awakening from false beliefs and remembering who we are.</p>
+          <a class="book-link" href="the-liberation-of-the-soul.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book reverse">
+        <div class="book-cover">
+          <a href="the-theory-of-desire.html">
+            <img src="copertina la teoria del desiderio inglese .png" alt="The Theory of Desire" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">08 / BOOKS</span>
+          <h3>The Theory of Desire</h3>
+          <p>Desire as a dynamic of power between people: an intense story about choices, emotions, and the hidden truths that run through the characters' lives.</p>
+          <a class="book-link" href="the-theory-of-desire.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover">
+          <a href="tomorrow-never-comes.html">
+            <img src="tomorrow-never-comes.jpg" alt="Tomorrow Never Comes" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">09 / BOOKS</span>
+          <h3>Tomorrow Never Comes</h3>
+          <p>An ebook that invites reflection on time, on the tendency to put things off, and on the value of the life we already have today.</p>
+          <a class="book-link" href="tomorrow-never-comes.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book reverse">
+        <div class="book-cover">
+          <a href="the-invisible-map.html">
+            <img src="the-invisible-map.png.png" alt="The Invisible Map" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">10 / BOOKS</span>
+          <h3>The Invisible Map</h3>
+          <p>An ebook about the invisible processes that influence thoughts, emotions, interpretations, and decisions.</p>
+          <a class="book-link" href="the-invisible-map.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover">
+          <a href="who-observes-whom.html">
+            <img src="who-observes-whom.png" alt="Who Observes Whom" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="book-copy">
+          <span class="book-number">11 / BOOKS</span>
+          <h3>Who Observes Whom</h3>
+          <p>A journey through perception, judgement, and awareness, questioning the way we observe others and ourselves.</p>
+          <a class="book-link" href="who-observes-whom.html">Discover the book <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="closing">
     <p>
-      Cowardice is not fear. It is the choice to remain silent when speaking out could cost something. An inquiry into the contradictions of Italian society, the relationship between power and citizens, and the responsibility of those who choose to look the other way.
+      Every book begins with a question. And some questions continue even after the last page.
     </p>
-    <a class="book-link" href="cowardice-an-italian-gift.html">Discover the book</a>
-  </div>
-  </article>
+    <a href="chi-sono.html">About the author →</a>
+  </section>
 
-  <article class="book">
-  <a href="the-know-it-all-narrator.html">
-    <img src="the-know-it-all-narrator-cover.jpg" alt="The Know-It-All Narrator" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">02 / BOOKS</span>
-    <h3>The Know-It-All Narrator</h3>
-    <p>
-      The English edition of his first book (2021). A testimony on truth, power and the official narrative: who decides what is true?
-    </p>
-    <a class="book-link" href="the-know-it-all-narrator.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="the-heart-of-echo.html">
-    <img src="the-heart-of-echo-cover.jpg" alt="The Heart of ECHO" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">03 / BOOKS</span>
-    <h3>The Heart of ECHO</h3>
-    <p>
-      Social criticism told as a novel. Nora Vassalli works for ECHO, the system that observes the world — until one day the world stops seeing her.
-    </p>
-    <a class="book-link" href="the-heart-of-echo.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="the-kingdom-of-virtual-darkness.html">
-    <img src="the-kingdom-of-virtual-darkness-cover.jpg" alt="The Kingdom of Virtual Darkness" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">04 / BOOKS</span>
-    <h3>The Kingdom of Virtual Darkness</h3>
-    <p>
-      Social criticism told as a novel. The artificial intelligence Oraculum watches every breath — and the dominant families rule from the shadow.
-    </p>
-    <a class="book-link" href="the-kingdom-of-virtual-darkness.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="the-adventure-of-the-particles.html">
-    <img src="24-the-adventure-of-the-particles.jpg" alt="The Adventure of the Particles" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">05 / BOOKS</span>
-    <h3>The Adventure of the Particles</h3>
-    <p>
-      The most incredible journey into the world of particles: quantum physics for children aged 6 and up.
-    </p>
-    <a class="book-link" href="the-adventure-of-the-particles.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="you-are-the-cure.html">
-    <img src="22-you-are-the-cure.jpg" alt="You Are the Cure" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">06 / BOOKS</span>
-    <h3>You Are the Cure</h3>
-    <p>
-      How to free yourself from the system, listen to your body, and return to your true life.
-    </p>
-    <a class="book-link" href="you-are-the-cure.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="the-liberation-of-the-soul.html">
-    <img src="23-the-liberation-of-the-soul.jpg" alt="The Liberation of the Soul" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">07 / BOOKS</span>
-    <h3>The Liberation of the Soul</h3>
-    <p>
-      A personal way out of the system: awakening from false beliefs and remembering who we are.
-    </p>
-    <a class="book-link" href="the-liberation-of-the-soul.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="the-theory-of-desire.html">
-    <img src="copertina la teoria del desiderio inglese .png" alt="The Theory of Desire" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <span class="book-number">08 / BOOKS</span>
-    <h3>The Theory of Desire</h3>
-    <p>
-      Desire as a dynamic of power between people: an intense story about choices, emotions, and the hidden truths that run through the characters' lives.
-    </p>
-    <a class="book-link" href="the-theory-of-desire.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="tomorrow-never-comes.html">
-    <img src="tomorrow-never-comes.jpg" alt="Tomorrow Never Comes" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <h3>Tomorrow Never Comes</h3>
-    <p>
-      An ebook that invites reflection on time, on the tendency to put things off, and on the value of the life we already have today.
-    </p>
-    <a class="book-link" href="tomorrow-never-comes.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="the-invisible-map.html">
-    <img src="the-invisible-map.png.png" alt="The Invisible Map" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <h3>The Invisible Map</h3>
-    <p>
-      An ebook about the invisible processes that influence thoughts, emotions, interpretations, and decisions.
-    </p>
-    <a class="book-link" href="the-invisible-map.html">Discover the book</a>
-  </div>
-  </article>
-
-  <article class="book">
-  <a href="who-observes-whom.html">
-    <img src="who-observes-whom.png" alt="Who Observes Whom" decoding="async" loading="lazy">
-  </a>
-  <div class="book-content">
-    <h3>Who Observes Whom</h3>
-    <p>
-      A journey through perception, judgement, and awareness, questioning the way we observe others and ourselves.
-    </p>
-    <a class="book-link" href="who-observes-whom.html">Discover the book</a>
-  </div>
-  </article>
-</div>
-</section>
-
-<section class="closing">
-<p class="quote">Every book begins with a question. And some questions continue even after the last page.</p>
-<p><a href="chi-sono.html">About the author →</a></p>
-</section>
 </main>
+
 <!-- seo-internal-links -->
 <nav aria-label="Continue exploring" style="max-width:960px;margin:0 auto;padding:28px 20px;text-align:center;">
 <p style="margin:0 0 10px;font-size:.85rem;color:#777;">Home » Books by Giuseppe Lo Iacono</p>
